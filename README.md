@@ -18,4 +18,4 @@ It's a static site with no build step, hosted on GitHub Pages.
  "opts":["hätte","habe","hatte","würde"],"why":{"habe":"…","hatte":"…","würde":"…"},"ex":"Rule in one sentence."}
 ```
 
-Grammar items without `opts` are typed answers. Explanations are in English for A1–A2 and in German from B1 up.
+Grammar items without `opts` are typed answers. After each answer the site plays a short sound and reads the full correct German sentence aloud (device voice); add an optional `"say"` field when the sentence to read can't be built from `q` + `a`. Explanations are in English for A1–A2 and in German from B1 up.

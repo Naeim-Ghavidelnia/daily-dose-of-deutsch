@@ -105,6 +105,65 @@ function record(it, ok, given) {
   p.lastDay = TODAY; S.prog[it.id] = p; save();
 }
 
+
+/* ---------- sound: chimes (Web Audio) + German voice (speech synthesis) ---------- */
+const SOUND_KEY = 'd3:sound';
+let soundOn = true; try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) {}
+let actx = null;
+function tone(freq, start, dur, type, vol) {
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function chime(ok) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    if (ok) { tone(784, 0, 0.18, 'sine', 0.22); tone(1175, 0.09, 0.32, 'sine', 0.2); }        // bright two-note "ding"
+    else { tone(220, 0, 0.22, 'triangle', 0.25); tone(165, 0.12, 0.32, 'triangle', 0.22); }  // soft low "bonk"
+  } catch (e) {}
+}
+const synth = window.speechSynthesis || null;
+let deVoice = null;
+function pickVoice() {
+  if (!synth) return;
+  const vs = synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang));
+  const score = v => (/de-DE/i.test(v.lang) ? 4 : 0) + (/google|premium|enhanced|natural|neural|anna|helena|katja|petra/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+  deVoice = vs.sort((a, b) => score(b) - score(a))[0] || null;
+}
+if (synth) { pickVoice(); try { synth.addEventListener('voiceschanged', pickVoice); } catch (e) { synth.onvoiceschanged = pickVoice; } }
+const canSpeak = () => !!(synth && deVoice);
+function speak(text) {
+  if (!synth || !text) return;
+  if (!deVoice) pickVoice();
+  try {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = deVoice ? deVoice.lang : 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = 0.92;
+    synth.speak(u);
+  } catch (e) {}
+}
+// The full correct German to read aloud for an exercise
+function spoken(it, m) {
+  if (it.say) return it.say;
+  const strip = t => t.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  if (it.k === 'v') return it.de + '. ' + (it.ex ? strip(it.ex.replace('___', it.gap)) : '');
+  const a = it.a;
+  if (/[.!?]$/.test(a.trim()) && a.trim().split(/\s+/).length >= 3) return a;     // full-sentence answers
+  let q = it.q;
+  if (q.includes('→')) q = q.split('→').pop();                                     // transformation: read the result part
+  q = q.replace(/^[^:]{0,40}:\s*(?=[A-ZÄÖÜ])/, '');                                // drop task labels like "Bilde das Passiv:"
+  return strip(q.replace('___', a));
+}
+function setSound(on) {
+  soundOn = on; try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch (e) {}
+  if (!on && synth) synth.cancel();
+  const b = $('#snd'); if (b) { b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; }
+}
+const SPEAKER = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
 /* ---------- quiz ---------- */
 let run = null;
 let pending = null;
@@ -177,10 +236,12 @@ function answer(given, ok, extra) {
   const { it, m } = run.cur; record(it, ok, given);
   if (ok) run.right++;
   else { run.wrong++; const r = run.retries[it.id] || 0; if (r < 2) { run.retries[it.id] = r + 1; run.q.splice(Math.min(run.i + 4, run.q.length), 0, it); } }
-  const correct = correctOf(it, m);
+  const correct = correctOf(it, m), say = spoken(it, m);
+  run.say = say; chime(ok); if (soundOn) speak(say);
   let h = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Richtig!' : 'Not quite.') + '</b>';
   if (!ok) h += '<p>Correct: <span class="hl">' + esc(correct) + '</span></p>';
   if (extra) h += '<p>' + esc(extra) + '</p>';
+  if (synth) h += '<p class="say"><button class="ghost listen" type="button" id="lis" aria-label="Listen again">' + SPEAKER + '</button><span lang="de">' + esc(say) + '</span></p>';
   h += explain(it, m, given, ok);
   if (!ok) {
     const q = claudePrompt(it, m, given);
@@ -198,7 +259,7 @@ function pick(j) {
 }
 function next() { run.i++; if (run.timeUp) { finish(true); return; } show(); }
 function finish(complete) {
-  if (!run) return; clearInterval(run.tick);
+  if (!run) return; clearInterval(run.tick); if (synth) synth.cancel();
   const l = log(), mins = Math.round((Date.now() - run.t0) / 60000), prev = l[run.k] || { right: 0, wrong: 0, mins: 0 };
   l[run.k] = { done: complete || prev.done || false, right: prev.right + run.right, wrong: prev.wrong + run.wrong, mins: prev.mins + mins }; save();
   const tot = run.right + run.wrong, pct = tot ? Math.round(run.right / tot * 100) : 0, left = SESS.filter(s => !(peekLog()[s.k] || {}).done).length;
@@ -282,7 +343,9 @@ document.addEventListener('click', e => {
   const lv = e.target.closest('[data-l]'); if (lv) { setLevel(lv.dataset.l); const d = $('#pick'); if (d.open) d.close(); return; }
   const s = e.target.closest('[data-s]'); if (s) { start(s.dataset.s); return; }
   if (e.target.closest('#homeb')) { home(); return; }
-  if (e.target.closest('#nx')) { next(); return; }
+  if (e.target.closest('#nx')) { if (synth) synth.cancel(); next(); return; }
+  if (e.target.closest('#lis')) { speak(run && run.say); return; }
+  if (e.target.closest('#snd')) { setSound(!soundOn); return; }
   if (e.target.closest('#cpq')) { navigator.clipboard.writeText(run ? run.lastPrompt : '').then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Copy failed'; }); return; }
   const u = e.target.closest('[data-u]'); if (u) { const ti = $('#ti'); if (ti && !ti.disabled) { const a = ti.selectionStart, b = ti.selectionEnd; ti.value = ti.value.slice(0, a) + u.dataset.u + ti.value.slice(b); ti.focus(); ti.setSelectionRange(a + 1, a + 1); } return; }
   const o = e.target.closest('[data-o]'); if (o && run && !run.answered) pick(+o.dataset.o);
@@ -302,7 +365,7 @@ $('.logo').addEventListener('click', e => { e.preventDefault(); if (!run) home()
 /* ---------- boot ---------- */
 $('#pick').addEventListener('cancel', e => { if (!S.level) e.preventDefault(); });
 $('#lvgrid').innerHTML = LEVELS.map(([l, n, d]) => '<button data-l="' + l + '"><b>' + l + '</b><strong>' + n + '</strong><span>' + d + '</span></button>').join('');
-render();
+render(); setSound(soundOn);
 if (S.level) setLevel(S.level);
 else { try { $('#pick').showModal(); } catch (e) { setLevel('B1'); } }
 }

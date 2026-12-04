@@ -128,3 +128,10 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
  .cell h3,.cell p{grid-column:2}
  .cell .go{grid-column:3;grid-row:1/4}
 }
+/* sound */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.snd{padding:8px 14px;font-size:14px;border-color:var(--line)}
+.snd .x{display:none}.snd[aria-pressed=false] .x{display:inline}.snd[aria-pressed=false] .w{display:none}
+.snd[aria-pressed=false]{color:var(--mute)}
+.say{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.listen{min-width:44px;width:44px;height:44px;padding:0;border-radius:50%;flex:none}

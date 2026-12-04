@@ -100,19 +100,19 @@
   {
    "k": "g",
    "topic": "Konnektoren",
-   "q": "Zwar ist er sehr erfahren, ___ fehlt ihm die Geduld.",
+   "q": "Zwar ist er sehr erfahren, ___ ihm fehlt die Geduld.",
    "a": "aber",
-   "ex": "zwar … aber: Einräumung + Einschränkung.",
+   "ex": "zwar … aber: Einräumung + Einschränkung; aber steht auf Position 0, danach normale Wortstellung.",
    "opts": [
     "aber",
     "sondern",
-    "denn",
+    "trotzdem",
     "obwohl"
    ],
    "why": {
     "sondern": "sondern korrigiert nach einer Verneinung (nicht … sondern).",
-    "denn": "denn steht auf Position 0 ohne Inversion und nennt einen Grund.",
-    "obwohl": "obwohl leitet einen Nebensatz mit Verb am Ende ein."
+    "trotzdem": "trotzdem steht im Vorfeld, danach kommt sofort das Verb: … trotzdem fehlt ihm die Geduld.",
+    "obwohl": "obwohl leitet einen Nebensatz ein; das Verb müsste am Ende stehen."
    },
    "id": "C1-1204-g01"
   },

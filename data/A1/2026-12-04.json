@@ -1,0 +1,294 @@
+{
+ "level": "A1",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "k": "v",
+   "topic": "Travel",
+   "de": "der Bahnhof",
+   "en": "train station",
+   "ex": "Der Zug fährt um acht Uhr vom ___ ab.",
+   "gap": "Bahnhof",
+   "pl": "die Bahnhöfe",
+   "id": "A1-1204-v01"
+  },
+  {
+   "k": "v",
+   "topic": "Home",
+   "de": "die Wohnung",
+   "en": "flat, apartment",
+   "ex": "Meine ___ hat drei Zimmer.",
+   "gap": "Wohnung",
+   "pl": "die Wohnungen",
+   "id": "A1-1204-v02"
+  },
+  {
+   "k": "v",
+   "topic": "Food",
+   "de": "das Frühstück",
+   "en": "breakfast",
+   "ex": "Zum ___ esse ich Brot mit Käse.",
+   "gap": "Frühstück",
+   "id": "A1-1204-v03"
+  },
+  {
+   "k": "v",
+   "topic": "Work",
+   "de": "arbeiten",
+   "en": "to work",
+   "ex": "Ich ___ in einem Büro.",
+   "gap": "arbeite",
+   "note": "ich arbeite, du arbeitest",
+   "id": "A1-1204-v04"
+  },
+  {
+   "k": "v",
+   "topic": "Family",
+   "de": "die Schwester",
+   "en": "sister",
+   "ex": "Meine ___ wohnt in Berlin.",
+   "gap": "Schwester",
+   "pl": "die Schwestern",
+   "id": "A1-1204-v05"
+  },
+  {
+   "k": "v",
+   "topic": "Shopping",
+   "de": "teuer",
+   "en": "expensive",
+   "ex": "Das Auto ist sehr ___.",
+   "gap": "teuer",
+   "note": "opposite: billig / günstig",
+   "id": "A1-1204-v06"
+  },
+  {
+   "k": "v",
+   "topic": "Everyday life",
+   "de": "der Termin",
+   "en": "appointment",
+   "ex": "Ich habe morgen einen ___ beim Arzt.",
+   "gap": "Termin",
+   "pl": "die Termine",
+   "id": "A1-1204-v07"
+  },
+  {
+   "k": "v",
+   "topic": "Shopping",
+   "de": "einkaufen",
+   "en": "to go shopping",
+   "ex": "Ich gehe heute ___.",
+   "gap": "einkaufen",
+   "note": "separable: ich kaufe ein",
+   "id": "A1-1204-v08"
+  },
+  {
+   "k": "v",
+   "topic": "Everyday life",
+   "de": "das Wetter",
+   "en": "weather",
+   "ex": "Wie ist das ___ heute?",
+   "gap": "Wetter",
+   "id": "A1-1204-v09"
+  },
+  {
+   "k": "v",
+   "topic": "Home",
+   "de": "der Kühlschrank",
+   "en": "fridge",
+   "ex": "Die Milch ist im ___.",
+   "gap": "Kühlschrank",
+   "pl": "die Kühlschränke",
+   "id": "A1-1204-v10"
+  },
+  {
+   "k": "g",
+   "topic": "Present tense",
+   "q": "Wir ___ aus Spanien.",
+   "a": "kommen",
+   "ex": "With wir, the verb ends in -en: wir kommen.",
+   "opts": [
+    "kommen",
+    "kommt",
+    "komme",
+    "kommst"
+   ],
+   "why": {
+    "kommt": "kommt is for er/sie/es or ihr.",
+    "komme": "komme is for ich.",
+    "kommst": "kommst is for du."
+   },
+   "id": "A1-1204-g01"
+  },
+  {
+   "k": "g",
+   "topic": "sein",
+   "q": "Du ___ sehr nett.",
+   "a": "bist",
+   "ex": "sein is irregular: ich bin, du bist, er ist, wir sind, ihr seid.",
+   "opts": [
+    "bist",
+    "ist",
+    "bin",
+    "seid"
+   ],
+   "why": {
+    "ist": "ist is for er/sie/es.",
+    "bin": "bin is for ich.",
+    "seid": "seid is for ihr."
+   },
+   "id": "A1-1204-g02"
+  },
+  {
+   "k": "g",
+   "topic": "Accusative",
+   "q": "Ich habe ___ Bruder.",
+   "a": "einen",
+   "ex": "haben takes the accusative; masculine ein → einen.",
+   "opts": [
+    "einen",
+    "ein",
+    "eine",
+    "einem"
+   ],
+   "why": {
+    "ein": "ein is masculine nominative or neuter – but der Bruder is the object here (accusative).",
+    "eine": "eine is feminine; Bruder is masculine.",
+    "einem": "einem is dative; haben needs the accusative."
+   },
+   "id": "A1-1204-g03"
+  },
+  {
+   "k": "g",
+   "topic": "Negation",
+   "q": "Ich habe ___ Auto.",
+   "a": "kein",
+   "ex": "das Auto is neuter: kein Auto. Use kein to negate nouns.",
+   "opts": [
+    "kein",
+    "nicht",
+    "keine",
+    "keinen"
+   ],
+   "why": {
+    "nicht": "nicht negates verbs and adjectives; with a noun after haben use kein.",
+    "keine": "keine is for feminine or plural nouns.",
+    "keinen": "keinen is masculine accusative; Auto is neuter."
+   },
+   "id": "A1-1204-g04"
+  },
+  {
+   "k": "g",
+   "topic": "Possessives",
+   "q": "Das ist ___ Mutter. (ich)",
+   "a": "meine",
+   "ex": "die Mutter is feminine: meine Mutter.",
+   "opts": [
+    "meine",
+    "mein",
+    "meinen",
+    "meiner"
+   ],
+   "why": {
+    "mein": "mein is for masculine or neuter nouns.",
+    "meinen": "meinen is masculine accusative.",
+    "meiner": "meiner is dative/genitive feminine."
+   },
+   "id": "A1-1204-g05"
+  },
+  {
+   "k": "g",
+   "topic": "Word order",
+   "q": "Morgen ___ ich nach Hamburg.",
+   "a": "fahre",
+   "ex": "The verb is always in position 2: Morgen fahre ich …",
+   "opts": [
+    "fahre",
+    "fahren",
+    "fährt",
+    "fährst"
+   ],
+   "why": {
+    "fahren": "fahren is the infinitive or the wir/sie form.",
+    "fährt": "fährt is for er/sie/es.",
+    "fährst": "fährst is for du."
+   },
+   "id": "A1-1204-g06"
+  },
+  {
+   "k": "g",
+   "topic": "Separable verbs",
+   "q": "Ich ___ dich morgen an. (anrufen)",
+   "a": "rufe",
+   "ex": "Separable verbs: the prefix an goes to the end – ich rufe … an.",
+   "opts": [
+    "rufe",
+    "anrufe",
+    "rufen",
+    "ruft"
+   ],
+   "why": {
+    "anrufe": "The prefix an is separated and already at the end of the sentence.",
+    "rufen": "rufen is for wir/sie.",
+    "ruft": "ruft is for er/sie/es or ihr."
+   },
+   "id": "A1-1204-g07"
+  },
+  {
+   "k": "g",
+   "topic": "Modal verbs",
+   "q": "Ich ___ gut schwimmen.",
+   "a": "kann",
+   "ex": "Modal verb können: ich kann, du kannst, wir können.",
+   "opts": [
+    "kann",
+    "könne",
+    "kannst",
+    "können"
+   ],
+   "why": {
+    "könne": "könne is a subjunctive form, not used here.",
+    "kannst": "kannst is for du.",
+    "können": "können is for wir/sie."
+   },
+   "id": "A1-1204-g08"
+  },
+  {
+   "k": "g",
+   "topic": "Time prepositions",
+   "q": "Der Kurs beginnt ___ Montag.",
+   "a": "am",
+   "ex": "Days of the week use am: am Montag.",
+   "opts": [
+    "am",
+    "im",
+    "um",
+    "in"
+   ],
+   "why": {
+    "im": "im is for months and seasons: im Mai, im Sommer.",
+    "um": "um is for clock times: um 8 Uhr.",
+    "in": "in is used with longer periods: in der Woche, im Jahr 2025."
+   },
+   "id": "A1-1204-g09"
+  },
+  {
+   "k": "g",
+   "topic": "Questions",
+   "q": "___ wohnst du? – In Köln.",
+   "a": "Wo",
+   "ex": "The answer is a place, so the question word is wo.",
+   "opts": [
+    "Wo",
+    "Wer",
+    "Wie",
+    "Was"
+   ],
+   "why": {
+    "Wer": "wer asks about a person.",
+    "Wie": "wie asks how.",
+    "Was": "was asks what."
+   },
+   "id": "A1-1204-g10"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "level": "C2",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "k": "v",
+   "topic": "Kultur",
+   "de": "die Gratwanderung",
+   "en": "balancing act, tightrope walk",
+   "ex": "Satire ist oft eine ___ zwischen Humor und Beleidigung.",
+   "gap": "Gratwanderung",
+   "id": "C2-1204-v01"
+  },
+  {
+   "k": "v",
+   "topic": "Politik",
+   "de": "unumgänglich",
+   "en": "unavoidable",
+   "ex": "Eine Reform des Systems ist ___.",
+   "gap": "unumgänglich",
+   "id": "C2-1204-v02"
+  },
+  {
+   "k": "v",
+   "topic": "Recht & Verwaltung",
+   "de": "in Abrede stellen",
+   "en": "to deny",
+   "ex": "Er stellte jede Beteiligung in ___.",
+   "gap": "Abrede",
+   "id": "C2-1204-v03"
+  },
+  {
+   "k": "v",
+   "topic": "Wirtschaft",
+   "de": "das Unterfangen",
+   "en": "undertaking, venture",
+   "ex": "Das ist ein riskantes ___.",
+   "gap": "Unterfangen",
+   "id": "C2-1204-v04"
+  },
+  {
+   "k": "v",
+   "topic": "Stil",
+   "de": "lapidar",
+   "en": "terse, succinct",
+   "ex": "Seine Antwort war ___: „Nein.“",
+   "gap": "lapidar",
+   "id": "C2-1204-v05"
+  },
+  {
+   "k": "v",
+   "topic": "Gesellschaft",
+   "de": "die Befindlichkeit",
+   "en": "sensitivity, state of mind",
+   "ex": "Man muss auf die ___ aller Beteiligten Rücksicht nehmen.",
+   "gap": "Befindlichkeiten",
+   "pl": "die Befindlichkeiten",
+   "id": "C2-1204-v06"
+  },
+  {
+   "k": "v",
+   "topic": "Stil",
+   "de": "obsolet",
+   "en": "obsolete",
+   "ex": "Diese Regel ist längst ___.",
+   "gap": "obsolet",
+   "id": "C2-1204-v07"
+  },
+  {
+   "k": "v",
+   "topic": "Medien",
+   "de": "anprangern",
+   "en": "to denounce, to pillory",
+   "ex": "Die Journalistin will die Missstände öffentlich ___.",
+   "gap": "anprangern",
+   "id": "C2-1204-v08"
+  },
+  {
+   "k": "v",
+   "topic": "Recht & Verwaltung",
+   "de": "ein Exempel statuieren",
+   "en": "to make an example (of someone)",
+   "ex": "Das Gericht wollte ein ___ statuieren.",
+   "gap": "Exempel",
+   "id": "C2-1204-v09"
+  },
+  {
+   "k": "v",
+   "topic": "Stil",
+   "de": "hanebüchen",
+   "en": "outrageous, absurd",
+   "ex": "Das ist eine völlig ___ Ausrede.",
+   "gap": "hanebüchene",
+   "id": "C2-1204-v10"
+  },
+  {
+   "k": "g",
+   "topic": "Konjunktiv I",
+   "q": "Es ___ die Freiheit!",
+   "a": "lebe",
+   "ex": "Konjunktiv I als Wunsch/Aufforderung: Es lebe …",
+   "opts": [
+    "lebe",
+    "lebt",
+    "lebte",
+    "leben"
+   ],
+   "why": {
+    "lebt": "lebt ist eine Feststellung, kein Wunsch.",
+    "lebte": "lebte ist Präteritum.",
+    "leben": "leben passt nicht zum Subjekt es (… die Freiheit)."
+   },
+   "id": "C2-1204-g01"
+  },
+  {
+   "k": "g",
+   "topic": "Präpositionen (gehoben)",
+   "q": "___ seiner Verdienste wurde er ausgezeichnet.",
+   "a": "In Anbetracht",
+   "ex": "in Anbetracht + Genitiv = angesichts, wegen.",
+   "opts": [
+    "In Anbetracht",
+    "Ungeachtet",
+    "Unbeschadet",
+    "Zuwider"
+   ],
+   "why": {
+    "Ungeachtet": "ungeachtet = trotz – das widerspricht dem Sinn.",
+    "Unbeschadet": "unbeschadet = ohne Nachteil für, juristisch.",
+    "Zuwider": "zuwider steht nach dem Nomen (dem Gesetz zuwider) und bedeutet entgegen."
+   },
+   "id": "C2-1204-g02"
+  },
+  {
+   "k": "g",
+   "topic": "Partizipialattribute",
+   "q": "Die Mieten, die in den letzten Jahren stark gestiegen sind, … → Die in den letzten Jahren stark ___ Mieten …",
+   "a": "gestiegenen",
+   "ex": "Erweitertes Partizipialattribut: Partizip II + Endung -en nach die (Plural).",
+   "id": "C2-1204-g03"
+  },
+  {
+   "k": "g",
+   "topic": "Vergleichssätze",
+   "q": "Er redete, als ___ er der Chef.",
+   "a": "wäre",
+   "ex": "als + Konjunktiv II (Verb direkt nach als) = irrealer Vergleich.",
+   "opts": [
+    "wäre",
+    "ist",
+    "würde",
+    "war"
+   ],
+   "why": {
+    "ist": "Ein irrealer Vergleich braucht den Konjunktiv.",
+    "würde": "würde allein ergibt keinen Sinn; es fehlt ein Infinitiv.",
+    "war": "war ist Indikativ Präteritum."
+   },
+   "id": "C2-1204-g04"
+  },
+  {
+   "k": "g",
+   "topic": "Nomen-Verb-Verbindungen",
+   "q": "Der Vorschlag ___ bei allen auf Zustimmung.",
+   "a": "stieß",
+   "ex": "auf Zustimmung/Ablehnung stoßen ist eine feste Verbindung.",
+   "opts": [
+    "stieß",
+    "fand",
+    "traf",
+    "kam"
+   ],
+   "why": {
+    "fand": "man sagt Zustimmung finden – ohne auf.",
+    "traf": "auf etwas treffen passt nicht zu Zustimmung.",
+    "kam": "auf Zustimmung kommen ist keine feste Verbindung."
+   },
+   "id": "C2-1204-g05"
+  },
+  {
+   "k": "g",
+   "topic": "Konzessivsätze",
+   "q": "___ sehr er sich auch bemühte, es gelang ihm nicht.",
+   "a": "Wie",
+   "ex": "wie … auch = konzessiv verallgemeinernd (egal wie sehr).",
+   "opts": [
+    "Wie",
+    "Was",
+    "Obwohl",
+    "Je"
+   ],
+   "why": {
+    "Was": "was … auch passt zu Objekten (Was er auch tat …), nicht zu sehr.",
+    "Obwohl": "obwohl verlangt Verbendstellung und kein auch-Muster.",
+    "Je": "je verlangt ein desto/umso."
+   },
+   "id": "C2-1204-g06"
+  },
+  {
+   "k": "g",
+   "topic": "Modalpartikeln",
+   "q": "Komm ___ mal her!",
+   "a": "doch",
+   "ex": "doch im Imperativ verstärkt eine Aufforderung freundlich-ungeduldig.",
+   "opts": [
+    "doch",
+    "ja",
+    "denn",
+    "eben"
+   ],
+   "why": {
+    "ja": "ja im Imperativ ist eine Drohung/Warnung (Komm ja nicht zu spät!).",
+    "denn": "denn steht in Fragen.",
+    "eben": "eben drückt Unabänderliches aus."
+   },
+   "id": "C2-1204-g07"
+  },
+  {
+   "k": "g",
+   "topic": "Nominalisierung",
+   "q": "Nachdem man die Verträge unterzeichnet hatte, … → Nach der ___ der Verträge …",
+   "a": "Unterzeichnung",
+   "ex": "Nominalisierung: unterzeichnen → die Unterzeichnung.",
+   "id": "C2-1204-g08"
+  },
+  {
+   "k": "g",
+   "topic": "Präpositionen (gehoben)",
+   "q": "Gemäß ___ Vertrag ist eine Kündigung ausgeschlossen.",
+   "a": "dem",
+   "ex": "gemäß verlangt den Dativ.",
+   "opts": [
+    "dem",
+    "des",
+    "den",
+    "der"
+   ],
+   "why": {
+    "des": "gemäß steht nicht mit dem Genitiv.",
+    "den": "den ist Akkusativ.",
+    "der": "der passt nicht zu der Vertrag im Dativ."
+   },
+   "id": "C2-1204-g09"
+  },
+  {
+   "k": "g",
+   "topic": "Konjunktiv II",
+   "q": "Hätte ich das gewusst, ___ ich nicht gekommen.",
+   "a": "wäre",
+   "ex": "Irreale Vergangenheit: kommen bildet das Perfekt mit sein → wäre gekommen.",
+   "opts": [
+    "wäre",
+    "hätte",
+    "würde",
+    "war"
+   ],
+   "why": {
+    "hätte": "kommen bildet die Vergangenheit mit sein.",
+    "würde": "würde gekommen ist keine korrekte Form; richtig wäre würde gekommen sein (selten).",
+    "war": "Indikativ passt nicht zum irrealen Satz."
+   },
+   "id": "C2-1204-g10"
+  }
+ ]
+}

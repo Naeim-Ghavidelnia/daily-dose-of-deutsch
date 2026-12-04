@@ -1,0 +1,308 @@
+/* D³ · Daily Dose of Deutsch — static app, progress stored in the browser */
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const TODAY = dstr(new Date());
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return dstr(new Date(y, m - 1, d + n)); };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const GAPS = [0, 1, 3, 7, 14, 30, 60], LEARNED = 4, MIN = 10;
+const LEVELS = [
+  ['A1', 'Beginner', 'I know a few words and phrases.'],
+  ['A2', 'Elementary', 'I can handle simple everyday situations.'],
+  ['B1', 'Intermediate', 'I can talk about familiar topics.'],
+  ['B2', 'Upper intermediate', 'I can discuss and argue in German.'],
+  ['C1', 'Advanced', 'I use German fluently at work or university.'],
+  ['C2', 'Mastery', 'I want the fine nuances.'],
+];
+const GERMAN_UI = l => /^(B1|B2|C1|C2)$/.test(l); // explanations are written in German from B1 up
+const SESS = [
+  { k: 's1', name: 'Review & words', desc: 'What’s due today, then new vocabulary', c: 'var(--blk)' },
+  { k: 's2', name: 'Grammar', desc: 'New structures for your level', c: 'var(--red)' },
+  { k: 's3', name: 'Mistakes & mix', desc: 'Today’s mistakes again, then a mixed test', c: 'var(--gold)' },
+];
+
+/* ---------- state (browser storage) ---------- */
+const KEY = 'd3:v1';
+let S = { level: null, prog: {}, logs: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+let saveT = null;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { note('Your browser blocked saving. Download a backup to keep your progress.'); } }, 300); };
+window.addEventListener('pagehide', () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} });
+const note = t => { const v = $('#vmsg'); if (v) v.textContent = t; };
+const log = (lvl = S.level, d = TODAY) => { S.logs[d] = S.logs[d] || {}; const l = S.logs[d][lvl] = S.logs[d][lvl] || {}; l.mistakes = l.mistakes || []; return l; };
+const peekLog = (lvl = S.level, d = TODAY) => (S.logs[d] || {})[lvl] || {};
+
+/* ---------- content ---------- */
+const bank = new Map(); let manifest = null; let loadedLevel = null;
+async function loadLevel(lvl) {
+  bank.clear(); loadedLevel = null;
+  try {
+    if (!manifest) manifest = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
+    const days = (manifest.levels || {})[lvl] || [];
+    const files = await Promise.all(days.map(d => fetch(`data/${lvl}/${d}.json`).then(r => r.ok ? r.json() : null).catch(() => null)));
+    files.forEach((f, i) => { if (f && Array.isArray(f.items)) for (const it of f.items) if (it && it.id) bank.set(it.id, { ...it, day: days[i] }); });
+    loadedLevel = lvl;
+  } catch (e) { $('#today').textContent = 'Couldn’t load today’s exercises. Check your connection and reload.'; }
+}
+
+/* ---------- selection ---------- */
+const P = id => S.prog[id];
+const isDue = id => { const p = P(id); return p && p.due <= TODAY && p.lastDay !== TODAY; };
+function build(k) {
+  const all = [...bank.values()];
+  const due = all.filter(i => isDue(i.id)).sort((a, b) => P(a.id).box - P(b.id).box || (P(a.id).due < P(b.id).due ? -1 : 1));
+  const fresh = all.filter(i => !P(i.id)).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
+  let q;
+  if (k === 's1') q = [...due.slice(0, 25), ...fresh.filter(i => i.k === 'v').slice(0, 15)];
+  else if (k === 's2') q = [...due.filter(i => i.k === 'g').slice(0, 15), ...fresh.filter(i => i.k === 'g').slice(0, 15)];
+  else {
+    const mis = log().mistakes.map(id => bank.get(id)).filter(Boolean);
+    q = [...shuffle(mis), ...due.slice(0, 15), ...shuffle(fresh.slice(0, 40)).slice(0, 12)];
+    if (q.length < 10) q.push(...shuffle(all.filter(i => P(i.id))).slice(0, 20));
+  }
+  const seen = new Set(); return q.filter(i => !seen.has(i.id) && seen.add(i.id));
+}
+function mode(it) {
+  const b = (P(it.id) || {}).box || 0;
+  if (it.k === 'v') { if (b === 0) return 'mean'; if (b === 1) return 'rev'; if (b === 2 && it.ex) return 'gap'; return 'type'; }
+  return it.opts && it.opts.length && b < 2 ? 'mc' : 'typeg';
+}
+const vocab = () => [...bank.values()].filter(i => i.k === 'v');
+function options(it, m) {
+  const key = m === 'mean' ? 'en' : 'de';
+  const others = shuffle(vocab().filter(v => v.id !== it.id && v[key] !== it[key])).slice(0, 3).map(v => v[key]);
+  return shuffle([it[key], ...others]);
+}
+
+/* ---------- checking ---------- */
+const norm = s => String(s).replace(/[.,!?;:"„“”'()–-]/g, ' ').replace(/\s+/g, ' ').trim();
+const low = s => norm(s).toLowerCase();
+const fold = s => low(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+const accepts = (it, m) => m === 'gap' ? [it.gap, ...(it.galt || [])] : m === 'type' ? [it.de, ...(it.alt || [])] : [it.a, ...(it.alt || [])];
+function judge(input, list, it, m) {
+  if (!norm(input)) return { ok: false, note: '' };
+  for (const a of list) if (norm(input) === norm(a)) return { ok: true, note: '' };
+  for (const a of list) if (low(input) === low(a)) return { ok: true, note: 'Watch the capital letters: „' + a + '“.' };
+  for (const a of list) if (fold(input) === fold(a)) return { ok: true, note: 'Almost perfect – watch the umlauts/ß: „' + a + '“.' };
+  if (m === 'type' && /^(der|die|das) /i.test(it.de) && fold(input) === fold(it.de.slice(4))) return { ok: false, note: 'The article is missing: „' + it.de + '“. Always learn nouns with their article.' };
+  return { ok: false, note: '' };
+}
+const correctOf = (it, m) => m === 'mean' ? it.en : (m === 'rev' || m === 'type') ? it.de : m === 'gap' ? it.gap : it.a;
+const promptOf = (it, m) => m === 'mean' ? 'What does „' + it.de + '“ mean?' : (m === 'rev' || m === 'type') ? 'German word for “' + it.en + '”' : m === 'gap' ? it.ex : it.q;
+
+/* ---------- recording ---------- */
+function record(it, ok, given) {
+  const p = S.prog[it.id] || { box: 0, right: 0, wrong: 0, first: TODAY, lvl: S.level };
+  const firstToday = p.lastDay !== TODAY;
+  if (ok) { p.right++; if (firstToday) { p.box = Math.min(p.box + 1, 6); p.due = addDays(TODAY, GAPS[p.box]); } }
+  else {
+    p.wrong++; p.box = 0; p.due = addDays(TODAY, 1); p.lastWrong = given || '(empty)'; p.wrongDay = TODAY;
+    const l = log(); if (!l.mistakes.includes(it.id)) l.mistakes.push(it.id);
+  }
+  if (p.box >= LEARNED && !p.learned) p.learned = TODAY;
+  p.lastDay = TODAY; S.prog[it.id] = p; save();
+}
+
+/* ---------- quiz ---------- */
+let run = null;
+let pending = null;
+function start(k) {
+  if (!S.level) { $('#pick').showModal(); return; }
+  if (loadedLevel !== S.level) { pending = k; $('#today').textContent = 'One moment – loading today’s exercises …'; return; }
+  const q = build(k);
+  if (!q.length) { $('#today').textContent = 'Nothing left for this dose today – fresh exercises arrive tomorrow morning.'; return; }
+  const s = SESS.find(x => x.k === k);
+  run = { k, s, q, i: 0, right: 0, wrong: 0, retries: {}, t0: Date.now(), end: Date.now() + MIN * 60000, timeUp: false };
+  $('#home').hidden = true; $('#quiz').hidden = false;
+  $('#qname').textContent = s.name; $('#qlvl').textContent = S.level;
+  run.tick = setInterval(tick, 1000); tick(); show(); window.scrollTo({ top: 0 });
+}
+function tick() {
+  if (!run) return; const left = Math.max(0, run.end - Date.now());
+  $('#clock').textContent = Math.floor(left / 60000) + ':' + pad(Math.floor(left / 1000) % 60);
+  $('#clock').classList.toggle('low', left < 60000); $('#tbar').style.width = (left / (MIN * 600)) + '%';
+  if (left <= 0 && !run.timeUp) { run.timeUp = true; if (!run.cur || run.answered) finish(true); }
+}
+const gapHtml = s => esc(s).replace('___', '<span class="gap">?</span>');
+function show() {
+  if (run.timeUp || run.i >= run.q.length) { finish(true); return; }
+  const it = run.q[run.i], m = mode(it); run.cur = { it, m }; run.answered = false; run.opts = null;
+  $('#qcount').textContent = (run.i + 1) + ' / ' + run.q.length;
+  let h = '<span class="tag">' + (it.k === 'v' ? 'Vocabulary' : 'Grammar') + (it.topic ? ' · ' + esc(it.topic) : '') + (run.retries[it.id] ? ' <span class="rep">· again</span>' : '') + '</span>';
+  const optBtns = () => '<div class="opts">' + run.opts.map((o, j) => '<button data-o="' + j + '"><kbd>' + (j + 1) + '</kbd>' + esc(o) + '</button>').join('') + '</div>';
+  if (m === 'mean' || m === 'rev') {
+    run.opts = options(it, m);
+    h += m === 'mean' ? '<p class="ask">What does this mean?</p><p class="big">' + esc(it.de) + '</p>' + (it.note ? '<p class="hint">' + esc(it.note) + '</p>' : '')
+                      : '<p class="ask">How do you say this in German?</p><p class="big">' + esc(it.en) + '</p>';
+    h += optBtns();
+  } else if (m === 'mc') {
+    run.opts = shuffle(it.opts);
+    h += '<p class="ask">Choose the right answer.</p><p class="sent">' + gapHtml(it.q) + '</p>' + optBtns();
+  } else {
+    if (m === 'gap') h += '<p class="ask">Fill the gap with the right form.</p><p class="sent">' + gapHtml(it.ex) + '</p><p class="hint">' + esc(it.en) + '</p>';
+    else if (m === 'type') h += '<p class="ask">Type the German word' + (/^(der|die|das) /.test(it.de) ? ' with its article' : '') + '.</p><p class="big">' + esc(it.en) + '</p>';
+    else h += '<p class="ask">Type the answer.</p><p class="sent">' + gapHtml(it.q) + '</p>';
+    h += '<form class="typ" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="solid">Check</button></form>';
+    h += '<div class="uml">' + ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => '<button type="button" data-u="' + c + '">' + c + '</button>').join('') + '</div>';
+  }
+  h += '<div id="fb"></div>';
+  $('#card').innerHTML = h;
+  const ti = $('#ti'); if (ti) ti.focus();
+}
+function explain(it, m, given, ok) {
+  const de = GERMAN_UI(S.level);
+  let h = '';
+  if (!ok && given) {
+    if (it.why && it.why[given]) h += '<p class="why">' + (de ? 'Warum nicht „' : 'Why not „') + esc(given) + '“? ' + esc(it.why[given]) + '</p>';
+    else if (m === 'mean') { const v = vocab().find(x => x.en === given); if (v) h += '<p class="why">„' + esc(given) + '“ = ' + esc(v.de) + '.</p>'; }
+    else if (m === 'rev') { const v = vocab().find(x => x.de === given); if (v) h += '<p class="why">' + esc(given) + ' = „' + esc(v.en) + '“.</p>'; }
+  }
+  if (it.k === 'v') {
+    h += '<p class="muted">' + esc(it.de) + (it.pl ? ' · pl. ' + esc(it.pl) : '') + ' — ' + esc(it.en) + (it.note ? ' · ' + esc(it.note) : '') + '</p>';
+    if (it.ex && m !== 'gap') h += '<p class="muted">' + esc(it.ex.replace('___', it.gap)) + '</p>';
+  } else if (it.ex) h += '<p>' + esc(it.ex) + '</p>';
+  return h;
+}
+function claudePrompt(it, m, given) {
+  const correct = correctOf(it, m), de = GERMAN_UI(S.level);
+  return 'I’m learning German (CEFR level ' + S.level + ') with D³ Daily Dose of Deutsch and got this exercise wrong.\n\n' +
+    'Exercise: ' + promptOf(it, m) + '\nMy answer: ' + (given || '(nothing)') + '\nCorrect answer: ' + correct + '\n\n' +
+    'Please explain briefly why my answer is wrong and why the correct answer is right, name the grammar rule, and give me 2 more example sentences. ' +
+    (de ? 'Explain in simple German and translate key words into English.' : 'Explain in simple English.');
+}
+function answer(given, ok, extra) {
+  if (run.answered) return; run.answered = true;
+  const { it, m } = run.cur; record(it, ok, given);
+  if (ok) run.right++;
+  else { run.wrong++; const r = run.retries[it.id] || 0; if (r < 2) { run.retries[it.id] = r + 1; run.q.splice(Math.min(run.i + 4, run.q.length), 0, it); } }
+  const correct = correctOf(it, m);
+  let h = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Richtig!' : 'Not quite.') + '</b>';
+  if (!ok) h += '<p>Correct: <span class="hl">' + esc(correct) + '</span></p>';
+  if (extra) h += '<p>' + esc(extra) + '</p>';
+  h += explain(it, m, given, ok);
+  if (!ok) {
+    const q = claudePrompt(it, m, given);
+    h += '<div class="askc"><a href="https://claude.ai/new?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Ask Claude why ↗</a><button class="ghost" type="button" id="cpq">Copy question</button></div>';
+    run.lastPrompt = q;
+  }
+  h += '</div><div class="next"><span class="muted">' + (ok ? '' : 'This one comes back in a moment, and again tomorrow. ') + 'Enter = next</span><button class="solid" id="nx">Next</button></div>';
+  $('#fb').innerHTML = h; $('#nx').focus();
+  stats();
+}
+function pick(j) {
+  const { it, m } = run.cur, given = run.opts[j], correct = correctOf(it, m), ok = given === correct;
+  document.querySelectorAll('[data-o]').forEach((b, k) => { if (run.opts[k] === correct) b.classList.add('right'); else if (k === j) b.classList.add('wrong'); b.disabled = true; });
+  answer(given, ok, '');
+}
+function next() { run.i++; if (run.timeUp) { finish(true); return; } show(); }
+function finish(complete) {
+  if (!run) return; clearInterval(run.tick);
+  const l = log(), mins = Math.round((Date.now() - run.t0) / 60000), prev = l[run.k] || { right: 0, wrong: 0, mins: 0 };
+  l[run.k] = { done: complete || prev.done || false, right: prev.right + run.right, wrong: prev.wrong + run.wrong, mins: prev.mins + mins }; save();
+  const tot = run.right + run.wrong, pct = tot ? Math.round(run.right / tot * 100) : 0, left = SESS.filter(s => !(peekLog()[s.k] || {}).done).length;
+  $('#card').innerHTML = '<div class="sum"><span class="tag">' + esc(run.s.name) + (complete ? ' · done' : ' · stopped') + '</span><p class="big">' + run.right + ' / ' + tot + ' right</p><p class="muted">' + pct + '% · ' +
+    (run.wrong ? run.wrong + ' mistake' + (run.wrong > 1 ? 's' : '') + ' saved to your notebook. ' : '') + (left ? left + ' dose' + (left > 1 ? 's' : '') + ' left today.' : 'All three doses done today. Bis morgen!') +
+    '</p><div class="next" style="justify-content:center"><button class="solid" id="homeb">Back to today</button></div></div>';
+  $('#clock').textContent = '0:00'; run = null; stats();
+}
+function home() { $('#quiz').hidden = true; $('#home').hidden = false; render(); }
+
+/* ---------- overview ---------- */
+function streak() {
+  const has = d => Object.values(S.logs[d] || {}).some(l => SESS.some(s => l[s.k] && l[s.k].done));
+  let n = 0, d = TODAY; if (!has(d)) d = addDays(d, -1); while (has(d)) { n++; d = addDays(d, -1); } return n;
+}
+function stats() {
+  const mine = Object.entries(S.prog).filter(([id]) => id.startsWith(S.level + '-')).map(([, p]) => p);
+  const learned = mine.filter(p => p.box >= LEARNED).length, open = mine.filter(p => p.wrong > 0 && p.box < 3).length;
+  const due = [...bank.values()].filter(i => isDue(i.id)).length, fresh = [...bank.values()].filter(i => !P(i.id)).length;
+  $('#stats').innerHTML = [[streak(), 'day streak'], [due, 'due today'], [fresh, 'new waiting'], [open, 'open mistakes', 'hot'], [learned, 'learned']]
+    .map(([n, t, c]) => '<div class="stat ' + (c || '') + '"><b>' + n + '</b><span>' + t + '</span></div>').join('');
+}
+function render() {
+  $('#levels').innerHTML = LEVELS.map(([l, n]) => '<button aria-pressed="' + (l === S.level) + '" data-l="' + l + '" title="' + n + '">' + l + '</button>').join('');
+  $('#today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (S.level ? ' · Level ' + S.level : '');
+  const l = peekLog(); $('#pack').dataset.level = S.level || '';
+  $('#pack').innerHTML = SESS.map((s, i) => {
+    const r = l[s.k], done = r && r.done;
+    return '<div class="cell' + (done ? ' done' : '') + '">' +
+      (done ? '<div class="hole" aria-hidden="true">✓</div>' : '<button class="cap" style="--c:' + s.c + '" data-s="' + s.k + '" aria-label="Start dose ' + (i + 1) + ': ' + s.name + '"><span></span></button>') +
+      '<h3>' + (i + 1) + ' · ' + s.name + '</h3><p>' + s.desc + '</p>' +
+      (done ? '<p class="res">' + r.right + ' / ' + (r.right + r.wrong) + ' right</p><button class="ghost go" data-s="' + s.k + '">Again</button>'
+            : '<button class="solid go" data-s="' + s.k + '">' + (r ? 'Continue' : 'Take it') + '</button>') + '</div>';
+  }).join('');
+  stats();
+  const mis = Object.entries(S.prog).filter(([id, p]) => id.startsWith(S.level + '-') && p.wrong > 0 && p.box < 3)
+    .sort((a, b) => (b[1].wrongDay || '').localeCompare(a[1].wrongDay || '')).slice(0, 40);
+  $('#mis').innerHTML = mis.length ? mis.map(([id, p]) => {
+    const it = bank.get(id); if (!it) return '';
+    const prompt = it.k === 'v' ? it.de + ' — ' + it.en : it.q, ans = it.k === 'v' ? '' : it.a;
+    return '<li><span class="p">' + esc(prompt) + '</span><span class="c">' + p.wrong + '× wrong</span><span>' + (ans ? '<span class="a">' + esc(ans) + '</span> · ' : '') +
+      '<span class="y">' + esc(p.lastWrong) + '</span></span><span class="c">back on ' + esc(p.due.slice(8) + '.' + p.due.slice(5, 7) + '.') + '</span></li>';
+  }).join('') : '<li class="muted">No mistakes yet at ' + esc(S.level || '') + '. Take your first dose!</li>';
+}
+async function setLevel(l) {
+  if (run) return; S.level = l; save(); render(); await loadLevel(l); render();
+  if (pending && loadedLevel === S.level) { const k = pending; pending = null; start(k); }
+}
+
+/* ---------- backup / export ---------- */
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+$('#bk').addEventListener('click', () => { try { download('d3-backup-' + TODAY + '.json', JSON.stringify({ app: 'd3', v: 1, saved: TODAY, ...S }), 'application/json'); note('Backup downloaded.'); } catch (e) { note('Download not possible here.'); } });
+$('#rs').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (d.app !== 'd3' || typeof d.prog !== 'object') throw 0;
+    S = { level: d.level || S.level, prog: d.prog || {}, logs: d.logs || {} }; save(); await setLevel(S.level || 'B1'); note('Backup restored.');
+  } catch (err) { note('That file isn’t a D³ backup.'); }
+  e.target.value = '';
+});
+$('#csv').addEventListener('click', async () => {
+  const rows = [['Level', 'Type', 'Topic', 'German / exercise', 'Answer', 'Meaning / rule', 'Status', 'Stage', 'Right', 'Wrong', 'Last wrong answer', 'Next review', 'Learned on', 'First seen']];
+  const all = new Map();
+  for (const [l] of LEVELS) { if (!Object.keys(S.prog).some(id => id.startsWith(l + '-'))) continue; await loadLevel(l); for (const [k, v] of bank) all.set(k, v); }
+  await loadLevel(S.level);
+  for (const [id, p] of Object.entries(S.prog)) {
+    const it = all.get(id); if (!it) continue;
+    const st = p.box >= LEARNED ? 'learned' : p.wrong > 0 && p.box < 3 ? 'mistake – repeat' : 'learning';
+    rows.push([id.slice(0, 2), it.k === 'v' ? 'Vocabulary' : 'Grammar', it.topic || '', it.k === 'v' ? it.de + (it.pl ? ' (pl. ' + it.pl + ')' : '') : it.q, it.k === 'v' ? it.de : it.a, it.k === 'v' ? it.en : (it.ex || ''), st, p.box, p.right, p.wrong, p.lastWrong || '', p.due, p.learned || '', p.first || '']);
+  }
+  try { download('d3-learning-log-' + TODAY + '.csv', '﻿' + rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'text/csv'); note('Learning log downloaded.'); }
+  catch (e) { note('Download not possible here.'); }
+  render();
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const lv = e.target.closest('[data-l]'); if (lv) { setLevel(lv.dataset.l); const d = $('#pick'); if (d.open) d.close(); return; }
+  const s = e.target.closest('[data-s]'); if (s) { start(s.dataset.s); return; }
+  if (e.target.closest('#homeb')) { home(); return; }
+  if (e.target.closest('#nx')) { next(); return; }
+  if (e.target.closest('#cpq')) { navigator.clipboard.writeText(run ? run.lastPrompt : '').then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Copy failed'; }); return; }
+  const u = e.target.closest('[data-u]'); if (u) { const ti = $('#ti'); if (ti && !ti.disabled) { const a = ti.selectionStart, b = ti.selectionEnd; ti.value = ti.value.slice(0, a) + u.dataset.u + ti.value.slice(b); ti.focus(); ti.setSelectionRange(a + 1, a + 1); } return; }
+  const o = e.target.closest('[data-o]'); if (o && run && !run.answered) pick(+o.dataset.o);
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); if (!run || run.answered) return;
+  const v = $('#ti').value, r = judge(v, accepts(run.cur.it, run.cur.m), run.cur.it, run.cur.m); $('#ti').disabled = true; answer(v, r.ok, r.note);
+});
+document.addEventListener('keydown', e => {
+  if (!run) return;
+  if (run.answered && e.key === 'Enter' && !e.target.closest('button,a')) { e.preventDefault(); next(); return; }
+  if (!run.answered && run.opts && /^[1-4]$/.test(e.key) && e.target.id !== 'ti') pick(+e.key - 1);
+});
+$('#quit').addEventListener('click', () => { if (run) finish(false); });
+$('.logo').addEventListener('click', e => { e.preventDefault(); if (!run) home(); });
+
+/* ---------- boot ---------- */
+$('#pick').addEventListener('cancel', e => { if (!S.level) e.preventDefault(); });
+$('#lvgrid').innerHTML = LEVELS.map(([l, n, d]) => '<button data-l="' + l + '"><b>' + l + '</b><strong>' + n + '</strong><span>' + d + '</span></button>').join('');
+render();
+if (S.level) setLevel(S.level);
+else { try { $('#pick').showModal(); } catch (e) { setLevel('B1'); } }
+}

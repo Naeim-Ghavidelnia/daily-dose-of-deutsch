@@ -1,1 +1,21 @@
-# daily-dose-of-deutsch
+# D³ · Daily Dose of Deutsch
+
+Three 10-minute doses of German a day, from A1 to C2.
+
+- **New exercises every morning** for every level (`data/<LEVEL>/<YYYY-MM-DD>.json`, listed in `data/manifest.json`).
+- **Spaced repetition:** mistakes return later in the same dose, in dose 3, the next day, then after 3, 7, 14 and 30 days.
+- **Explanations** for every wrong option, plus an "Ask Claude why" button that opens Claude with the exercise filled in.
+- **No accounts, no tracking:** progress is stored in the learner's browser, with backup/restore and a CSV learning log.
+
+It's a static site with no build step, hosted on GitHub Pages.
+
+## Exercise format
+
+```json
+{"id":"B1-1205-v01","k":"v","topic":"Arbeit","de":"die Bewerbung","pl":"die Bewerbungen","en":"application",
+ "note":"optional","alt":["optional accepted answers"],"ex":"Ich habe meine ___ geschickt.","gap":"Bewerbung"}
+{"id":"B1-1205-g01","k":"g","topic":"Konjunktiv II","q":"Wenn ich Zeit ___, …","a":"hätte",
+ "opts":["hätte","habe","hatte","würde"],"why":{"habe":"…","hatte":"…","würde":"…"},"ex":"Rule in one sentence."}
+```
+
+Grammar items without `opts` are typed answers. Explanations are in English for A1–A2 and in German from B1 up.

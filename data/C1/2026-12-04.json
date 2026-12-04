@@ -1,0 +1,280 @@
+{
+ "level": "C1",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "k": "v",
+   "topic": "Gesellschaft",
+   "de": "die Gepflogenheit",
+   "en": "custom, practice",
+   "ex": "Er kennt die ___ des Hauses noch nicht.",
+   "gap": "Gepflogenheiten",
+   "pl": "die Gepflogenheiten",
+   "id": "C1-1204-v01"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "nachvollziehen",
+   "en": "to comprehend, to follow (reasoning)",
+   "ex": "Ihre Entscheidung kann ich gut ___.",
+   "gap": "nachvollziehen",
+   "id": "C1-1204-v02"
+  },
+  {
+   "k": "v",
+   "topic": "Wirtschaft",
+   "de": "beträchtlich",
+   "en": "substantial, considerable",
+   "ex": "Das Unternehmen hat ___ Verluste gemacht.",
+   "gap": "beträchtliche",
+   "id": "C1-1204-v03"
+  },
+  {
+   "k": "v",
+   "topic": "Recht & Verwaltung",
+   "de": "der Sachverhalt",
+   "en": "facts of the matter",
+   "ex": "Bitte schildern Sie den ___ genau.",
+   "gap": "Sachverhalt",
+   "pl": "die Sachverhalte",
+   "id": "C1-1204-v04"
+  },
+  {
+   "k": "v",
+   "topic": "Politik",
+   "de": "einräumen",
+   "en": "to concede, to admit",
+   "ex": "Der Politiker musste Fehler ___.",
+   "gap": "einräumen",
+   "id": "C1-1204-v05"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "die Tragweite",
+   "en": "scope, implications",
+   "ex": "Die ___ dieser Entscheidung ist enorm.",
+   "gap": "Tragweite",
+   "id": "C1-1204-v06"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "zwangsläufig",
+   "en": "inevitably",
+   "ex": "Das führt ___ zu Konflikten.",
+   "gap": "zwangsläufig",
+   "id": "C1-1204-v07"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "der Einwand",
+   "en": "objection",
+   "ex": "Gegen den Plan gab es mehrere ___.",
+   "gap": "Einwände",
+   "pl": "die Einwände",
+   "note": "einen Einwand erheben",
+   "id": "C1-1204-v08"
+  },
+  {
+   "k": "v",
+   "topic": "Arbeit",
+   "de": "bewerkstelligen",
+   "en": "to manage, to accomplish",
+   "ex": "Wie sollen wir das in zwei Tagen ___?",
+   "gap": "bewerkstelligen",
+   "id": "C1-1204-v09"
+  },
+  {
+   "k": "v",
+   "topic": "Gesellschaft",
+   "de": "die Gegebenheit",
+   "en": "circumstance, given condition",
+   "ex": "Wir müssen uns an die örtlichen ___ anpassen.",
+   "gap": "Gegebenheiten",
+   "pl": "die Gegebenheiten",
+   "id": "C1-1204-v10"
+  },
+  {
+   "k": "g",
+   "topic": "Konnektoren",
+   "q": "Zwar ist er sehr erfahren, ___ fehlt ihm die Geduld.",
+   "a": "aber",
+   "ex": "zwar … aber: Einräumung + Einschränkung.",
+   "opts": [
+    "aber",
+    "sondern",
+    "denn",
+    "obwohl"
+   ],
+   "why": {
+    "sondern": "sondern korrigiert nach einer Verneinung (nicht … sondern).",
+    "denn": "denn steht auf Position 0 ohne Inversion und nennt einen Grund.",
+    "obwohl": "obwohl leitet einen Nebensatz mit Verb am Ende ein."
+   },
+   "id": "C1-1204-g01"
+  },
+  {
+   "k": "g",
+   "topic": "Passiv",
+   "q": "Keine Sorge, die Tür ___ schon abgeschlossen. Ich habe das vorhin gemacht.",
+   "a": "ist",
+   "ex": "Zustandspassiv: sein + Partizip II beschreibt das Ergebnis.",
+   "opts": [
+    "ist",
+    "wird",
+    "würde",
+    "hat"
+   ],
+   "why": {
+    "wird": "wird + Partizip beschreibt den Vorgang, nicht den Zustand.",
+    "würde": "würde ist Konjunktiv II.",
+    "hat": "abschließen im Passiv bildet man nicht mit haben."
+   },
+   "id": "C1-1204-g02"
+  },
+  {
+   "k": "g",
+   "topic": "Nomen-Verb-Verbindungen",
+   "q": "Die Firma hat die Kritik zur Kenntnis ___.",
+   "a": "genommen",
+   "ex": "Nomen-Verb-Verbindung: etwas zur Kenntnis nehmen.",
+   "opts": [
+    "genommen",
+    "gebracht",
+    "gestellt",
+    "gegeben"
+   ],
+   "why": {
+    "gebracht": "zur Kenntnis bringen = jemanden informieren – hier hat die Firma die Kritik registriert.",
+    "gestellt": "zur Verfügung stellen, aber nicht zur Kenntnis.",
+    "gegeben": "Kenntnis geben (von) ist eine andere, seltene Verbindung."
+   },
+   "id": "C1-1204-g03"
+  },
+  {
+   "k": "g",
+   "topic": "Präpositionen mit Genitiv",
+   "q": "___ der Kritik hielt er an seinem Plan fest.",
+   "a": "Ungeachtet",
+   "ex": "ungeachtet + Genitiv = ohne Rücksicht auf, trotz.",
+   "opts": [
+    "Ungeachtet",
+    "Infolge",
+    "Anhand",
+    "Mangels"
+   ],
+   "why": {
+    "Infolge": "infolge nennt eine Folge/Ursache.",
+    "Anhand": "anhand bedeutet mithilfe von.",
+    "Mangels": "mangels bedeutet weil etwas fehlt."
+   },
+   "id": "C1-1204-g04"
+  },
+  {
+   "k": "g",
+   "topic": "Konjunktiv II",
+   "q": "Du ___ mich anrufen sollen!",
+   "a": "hättest",
+   "ex": "Vorwurf: Konjunktiv II Vergangenheit mit Modalverb: hätte + Infinitiv + Modalverb (Infinitiv).",
+   "opts": [
+    "hättest",
+    "würdest",
+    "solltest",
+    "hast"
+   ],
+   "why": {
+    "würdest": "Mit Modalverben im Konjunktiv II der Vergangenheit steht hätte.",
+    "solltest": "solltest anrufen sollen wäre ein doppeltes Modalverb.",
+    "hast": "Indikativ drückt keinen Vorwurf über Nicht-Geschehenes aus."
+   },
+   "id": "C1-1204-g05"
+  },
+  {
+   "k": "g",
+   "topic": "Vergleichssätze",
+   "q": "Er tut so, als ___ er alles wüsste.",
+   "a": "ob",
+   "ex": "als ob + Konjunktiv II = irrealer Vergleich.",
+   "opts": [
+    "ob",
+    "dass",
+    "wie",
+    "weil"
+   ],
+   "why": {
+    "dass": "als dass bedeutet etwas anderes (zu …, als dass).",
+    "wie": "als wie ist umgangssprachlich und hier falsch.",
+    "weil": "als weil gibt es nicht; ein Vergleich braucht als ob / als wenn."
+   },
+   "id": "C1-1204-g06"
+  },
+  {
+   "k": "g",
+   "topic": "Partizipialattribute",
+   "q": "Der Bericht, der gestern veröffentlicht wurde, … → Der gestern ___ Bericht …",
+   "a": "veröffentlichte",
+   "ex": "Relativsatz → erweitertes Partizipialattribut: Partizip II + Adjektivendung.",
+   "id": "C1-1204-g07"
+  },
+  {
+   "k": "g",
+   "topic": "Verben mit Präpositionen",
+   "q": "Es kommt ___ an, wie man es sagt.",
+   "a": "darauf",
+   "ex": "ankommen auf + Akk. → Korrelat darauf.",
+   "opts": [
+    "darauf",
+    "dafür",
+    "daran",
+    "davon"
+   ],
+   "why": {
+    "dafür": "für passt nicht zu ankommen.",
+    "daran": "an … an wäre doppelt – das Verb verlangt auf.",
+    "davon": "von passt nicht zu ankommen."
+   },
+   "id": "C1-1204-g08"
+  },
+  {
+   "k": "g",
+   "topic": "Konnektoren",
+   "q": "___, wie das Wetter wird, gehen wir wandern oder ins Museum.",
+   "a": "Je nachdem",
+   "ex": "je nachdem, wie/ob … = abhängig davon.",
+   "opts": [
+    "Je nachdem",
+    "Sofern",
+    "Falls",
+    "Soweit"
+   ],
+   "why": {
+    "Sofern": "sofern = unter der Bedingung, dass; es folgt kein wie.",
+    "Falls": "falls leitet eine Bedingung ein, nicht abhängig von wie.",
+    "Soweit": "soweit = in dem Maße, wie."
+   },
+   "id": "C1-1204-g09"
+  },
+  {
+   "k": "g",
+   "topic": "Modalverben (subjektiv)",
+   "q": "Sie ___ das Buch gelesen haben – das behauptet sie jedenfalls.",
+   "a": "will",
+   "ex": "Subjektives wollen: das Subjekt behauptet es selbst.",
+   "opts": [
+    "will",
+    "soll",
+    "muss",
+    "kann"
+   ],
+   "why": {
+    "soll": "soll = andere sagen es (Hörensagen).",
+    "muss": "muss = starke Vermutung des Sprechers.",
+    "kann": "kann = Möglichkeit."
+   },
+   "id": "C1-1204-g10"
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "level": "A2",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "k": "v",
+   "topic": "Health",
+   "de": "die Erkältung",
+   "en": "cold (illness)",
+   "ex": "Ich habe eine ___ und bleibe heute zu Hause.",
+   "gap": "Erkältung",
+   "pl": "die Erkältungen",
+   "id": "A2-1204-v01"
+  },
+  {
+   "k": "v",
+   "topic": "Travel",
+   "de": "der Urlaub",
+   "en": "holiday, vacation",
+   "ex": "Im ___ fahren wir ans Meer.",
+   "gap": "Urlaub",
+   "pl": "die Urlaube",
+   "id": "A2-1204-v02"
+  },
+  {
+   "k": "v",
+   "topic": "Travel",
+   "de": "die Verspätung",
+   "en": "delay",
+   "ex": "Der Zug hat zehn Minuten ___.",
+   "gap": "Verspätung",
+   "pl": "die Verspätungen",
+   "id": "A2-1204-v03"
+  },
+  {
+   "k": "v",
+   "topic": "Everyday life",
+   "de": "sich beeilen",
+   "en": "to hurry",
+   "ex": "Wir müssen uns ___, der Bus kommt gleich.",
+   "gap": "beeilen",
+   "alt": [
+    "beeilen"
+   ],
+   "id": "A2-1204-v04"
+  },
+  {
+   "k": "v",
+   "topic": "Work",
+   "de": "das Gehalt",
+   "en": "salary",
+   "ex": "Mein ___ kommt am Ende des Monats.",
+   "gap": "Gehalt",
+   "pl": "die Gehälter",
+   "id": "A2-1204-v05"
+  },
+  {
+   "k": "v",
+   "topic": "Food",
+   "de": "reservieren",
+   "en": "to book, to reserve",
+   "ex": "Ich möchte einen Tisch für zwei Personen ___.",
+   "gap": "reservieren",
+   "id": "A2-1204-v06"
+  },
+  {
+   "k": "v",
+   "topic": "Food",
+   "de": "die Rechnung",
+   "en": "bill, invoice",
+   "ex": "Können wir bitte die ___ haben?",
+   "gap": "Rechnung",
+   "pl": "die Rechnungen",
+   "id": "A2-1204-v07"
+  },
+  {
+   "k": "v",
+   "topic": "Home",
+   "de": "der Nachbar",
+   "en": "neighbour",
+   "ex": "Unser ___ ist sehr freundlich.",
+   "gap": "Nachbar",
+   "pl": "die Nachbarn",
+   "note": "n-declension: den Nachbarn",
+   "id": "A2-1204-v08"
+  },
+  {
+   "k": "v",
+   "topic": "Shopping",
+   "de": "gefallen",
+   "en": "to please (= to like)",
+   "ex": "Das Kleid ___ mir sehr gut.",
+   "gap": "gefällt",
+   "note": "gefallen + dative: Es gefällt mir.",
+   "id": "A2-1204-v09"
+  },
+  {
+   "k": "v",
+   "topic": "Work",
+   "de": "die Ausbildung",
+   "en": "vocational training",
+   "ex": "Nach der Schule macht sie eine ___ als Köchin.",
+   "gap": "Ausbildung",
+   "pl": "die Ausbildungen",
+   "id": "A2-1204-v10"
+  },
+  {
+   "k": "g",
+   "topic": "Perfekt",
+   "q": "Wir ___ gestern ins Kino gegangen.",
+   "a": "sind",
+   "ex": "Verbs of movement (gehen, fahren, kommen) form the Perfekt with sein.",
+   "opts": [
+    "sind",
+    "haben",
+    "waren",
+    "hatten"
+   ],
+   "why": {
+    "haben": "gehen is a verb of movement, so it uses sein, not haben.",
+    "waren": "waren is Präteritum; Perfekt needs the present form of sein: sind.",
+    "hatten": "hatten + Partizip would be Plusquamperfekt, and gehen uses sein anyway."
+   },
+   "id": "A2-1204-g01"
+  },
+  {
+   "k": "g",
+   "topic": "Perfekt",
+   "q": "Ich habe das Buch schon ___.",
+   "a": "gelesen",
+   "ex": "lesen is irregular: gelesen.",
+   "opts": [
+    "gelesen",
+    "gelest",
+    "lesen",
+    "gelesst"
+   ],
+   "why": {
+    "gelest": "lesen is a strong verb – its participle ends in -en: gelesen.",
+    "lesen": "lesen is the infinitive; Perfekt needs the participle.",
+    "gelesst": "There is no form gelesst."
+   },
+   "id": "A2-1204-g02"
+  },
+  {
+   "k": "g",
+   "topic": "Dative",
+   "q": "Ich gebe ___ Kind einen Apfel.",
+   "a": "dem",
+   "ex": "geben + dative for the person: das Kind → dem Kind.",
+   "opts": [
+    "dem",
+    "das",
+    "den",
+    "der"
+   ],
+   "why": {
+    "das": "das is nominative/accusative; the person who receives is in the dative.",
+    "den": "den is masculine accusative or dative plural.",
+    "der": "der is masculine nominative or feminine dative; Kind is neuter."
+   },
+   "id": "A2-1204-g03"
+  },
+  {
+   "k": "g",
+   "topic": "Two-way prepositions",
+   "q": "Das Bild hängt an ___ Wand.",
+   "a": "der",
+   "ex": "Wo? → dative: an der Wand (die Wand, feminine).",
+   "opts": [
+    "der",
+    "die",
+    "den",
+    "dem"
+   ],
+   "why": {
+    "die": "die would be accusative (wohin?). hängen here describes a position (wo?) → dative.",
+    "den": "den is masculine; Wand is feminine.",
+    "dem": "dem is masculine/neuter dative; Wand is feminine."
+   },
+   "id": "A2-1204-g04"
+  },
+  {
+   "k": "g",
+   "topic": "Subordinate clauses",
+   "q": "Ich bleibe zu Hause, weil ich krank ___.",
+   "a": "bin",
+   "ex": "After weil, the verb goes to the end and agrees with ich: bin.",
+   "opts": [
+    "bin",
+    "ist",
+    "sein",
+    "bist"
+   ],
+   "why": {
+    "ist": "ist is for er/sie/es.",
+    "sein": "sein is the infinitive.",
+    "bist": "bist is for du."
+   },
+   "id": "A2-1204-g05"
+  },
+  {
+   "k": "g",
+   "topic": "Subordinate clauses",
+   "q": "Ich glaube, ___ er heute kommt.",
+   "a": "dass",
+   "ex": "After glauben, wissen, denken … use dass to introduce what you think.",
+   "opts": [
+    "dass",
+    "das",
+    "weil",
+    "ob"
+   ],
+   "why": {
+    "das": "das (one s) is an article or pronoun, not a conjunction.",
+    "weil": "weil gives a reason; here we say what you believe.",
+    "ob": "ob is for yes/no questions: Ich weiß nicht, ob …"
+   },
+   "id": "A2-1204-g06"
+  },
+  {
+   "k": "g",
+   "topic": "Comparison",
+   "q": "Berlin ist ___ als München.",
+   "a": "größer",
+   "ex": "Comparative + als: groß → größer.",
+   "opts": [
+    "größer",
+    "großer",
+    "mehr groß",
+    "am größten"
+   ],
+   "why": {
+    "großer": "groß gets an umlaut in the comparative: größer.",
+    "mehr groß": "German does not use mehr with adjectives; add -er.",
+    "am größten": "am größten is the superlative; with als use the comparative."
+   },
+   "id": "A2-1204-g07"
+  },
+  {
+   "k": "g",
+   "topic": "Reflexive verbs",
+   "q": "Ich freue ___ auf das Wochenende.",
+   "a": "mich",
+   "ex": "Reflexive verb: ich freue mich.",
+   "opts": [
+    "mich",
+    "mir",
+    "sich",
+    "dich"
+   ],
+   "why": {
+    "mir": "mir is dative; sich freuen takes the accusative.",
+    "sich": "sich is for er/sie/es and sie (they).",
+    "dich": "dich is for du."
+   },
+   "id": "A2-1204-g08"
+  },
+  {
+   "k": "g",
+   "topic": "Modal verbs",
+   "q": "Gestern ___ ich nicht kommen.",
+   "a": "konnte",
+   "ex": "Past of können (Präteritum): ich konnte.",
+   "opts": [
+    "konnte",
+    "kann",
+    "könnte",
+    "konnten"
+   ],
+   "why": {
+    "kann": "kann is present tense; gestern needs the past.",
+    "könnte": "könnte is Konjunktiv II (could/would be able to).",
+    "konnten": "konnten is for wir/sie."
+   },
+   "id": "A2-1204-g09"
+  },
+  {
+   "k": "g",
+   "topic": "Subordinate clauses",
+   "q": "___ ich ein Kind war, wohnte ich in Wien.",
+   "a": "Als",
+   "ex": "One event/period in the past → als.",
+   "opts": [
+    "Als",
+    "Wenn",
+    "Wann",
+    "Ob"
+   ],
+   "why": {
+    "Wenn": "wenn is for repeated events or the present/future.",
+    "Wann": "wann is a question word (when?).",
+    "Ob": "ob means whether."
+   },
+   "id": "A2-1204-g10"
+  }
+ ]
+}

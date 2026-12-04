@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D³ · Daily Dose of Deutsch</title>
+<meta name="description" content="Three 10-minute doses of German a day, A1 to C2. New exercises every morning; your mistakes come back until they stick.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121212'/%3E%3Ctext x='12' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='38' fill='%23fff'%3ED%3C/text%3E%3Ctext x='40' y='28' font-family='Arial Black,Arial' font-weight='900' font-size='20' fill='%23f5b800'%3E3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="D³ Daily Dose of Deutsch, home"><span class="mark">D<sup>3</sup></span><span class="word">Daily Dose<br>of Deutsch</span></a>
+  <nav class="levels" id="levels" aria-label="Choose your level"></nav>
+</header>
+
+<main>
+  <section class="hero band" id="home">
+    <div class="intro">
+      <p class="kicker" id="today"></p>
+      <h1>Your daily dose of <span class="de">Deutsch</span>.</h1>
+      <p class="lede">Three 10-minute doses a day. New exercises every morning, and every mistake comes back until it sticks.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="pack" id="pack" aria-label="Today's three doses"></div>
+  </section>
+
+  <section class="band quiz" id="quiz" hidden>
+    <div class="qbar">
+      <span class="qlvl" id="qlvl"></span><span class="qname" id="qname"></span>
+      <span class="qcount" id="qcount"></span><span class="clock" id="clock">10:00</span>
+      <button class="ghost" id="quit">End dose</button>
+    </div>
+    <div class="track"><i id="tbar"></i></div>
+    <article class="card" id="card" aria-live="polite"></article>
+  </section>
+
+  <section class="band lower">
+    <div class="notebook">
+      <h2>Mistake notebook</h2>
+      <p class="muted">These come back tomorrow, then after 3, 7, 14 and 30 days, until you get them right on four different days.</p>
+      <ul class="mis" id="mis"></ul>
+    </div>
+    <aside class="vault">
+      <h2>Your progress</h2>
+      <p class="muted">Saved in this browser. Download a backup to move it to another device.</p>
+      <button class="solid" id="bk">Download backup</button>
+      <label class="ghost file">Restore backup<input type="file" id="rs" accept="application/json,.json"></label>
+      <button class="ghost" id="csv">Export learning log (CSV)</button>
+      <p class="tiny" id="vmsg"></p>
+    </aside>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><b>D³</b> · new doses every morning · levels follow the CEFR scale (A1–C2)</span>
+  <span class="muted">Exercises are written with AI help and checked, but can contain mistakes. Spotted one? Tell us.</span>
+</footer>
+
+<dialog id="pick" aria-labelledby="pickh">
+  <h2 id="pickh">What's your German level?</h2>
+  <p class="muted">You can change it any time at the top.</p>
+  <div class="lvgrid" id="lvgrid"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body></html>

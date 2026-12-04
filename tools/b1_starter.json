@@ -1,0 +1,870 @@
+[
+ {
+  "de": "die Bewerbung",
+  "en": "application (for a job)",
+  "ex": "Ich habe meine ___ per E-Mail an die Personalabteilung geschickt.",
+  "gap": "Bewerbung",
+  "k": "v",
+  "pl": "die Bewerbungen",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Voraussetzung",
+  "en": "prerequisite, requirement",
+  "ex": "Gute Englischkenntnisse sind eine ___ für diese Stelle.",
+  "gap": "Voraussetzung",
+  "k": "v",
+  "pl": "die Voraussetzungen",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Erfahrung",
+  "en": "experience",
+  "ex": "Sie hat viel ___ im Kundenservice gesammelt.",
+  "gap": "Erfahrung",
+  "k": "v",
+  "pl": "die Erfahrungen",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "kündigen",
+  "en": "to resign, to give notice",
+  "ex": "Er hat letzte Woche ___, weil er eine bessere Stelle gefunden hat.",
+  "gap": "gekündigt",
+  "k": "v",
+  "note": "Perfekt: hat gekündigt",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "der Vorgesetzte",
+  "en": "superior, boss",
+  "ex": "Ich muss das erst mit meinem ___ besprechen.",
+  "gap": "Vorgesetzten",
+  "k": "v",
+  "note": "wird wie ein Adjektiv dekliniert",
+  "pl": "die Vorgesetzten",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Überstunde",
+  "en": "hour of overtime",
+  "ex": "Diesen Monat habe ich zwölf ___ gemacht.",
+  "gap": "Überstunden",
+  "k": "v",
+  "pl": "die Überstunden",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "verantwortlich",
+  "en": "responsible",
+  "ex": "Wer ist für dieses Projekt ___?",
+  "gap": "verantwortlich",
+  "k": "v",
+  "note": "verantwortlich für + Akk.",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Frist",
+  "en": "deadline, time limit",
+  "ex": "Die ___ für die Anmeldung endet am Freitag.",
+  "gap": "Frist",
+  "k": "v",
+  "pl": "die Fristen",
+  "topic": "Arbeit"
+ },
+ {
+  "alt": [
+   "bewerben"
+  ],
+  "de": "sich bewerben",
+  "en": "to apply (for a job)",
+  "ex": "Ich möchte mich um die Stelle als Projektleiterin ___.",
+  "gap": "bewerben",
+  "k": "v",
+  "note": "sich bewerben um + Akk. / bei + Dat.",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Besprechung",
+  "en": "meeting",
+  "ex": "Die ___ wurde auf Donnerstag verschoben.",
+  "gap": "Besprechung",
+  "k": "v",
+  "pl": "die Besprechungen",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "der Vertrag",
+  "en": "contract",
+  "ex": "Bitte lesen Sie den ___ genau, bevor Sie unterschreiben.",
+  "gap": "Vertrag",
+  "k": "v",
+  "pl": "die Verträge",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Gehaltserhöhung",
+  "en": "pay rise, raise",
+  "ex": "Nach zwei Jahren hat sie endlich eine ___ bekommen.",
+  "gap": "Gehaltserhöhung",
+  "k": "v",
+  "pl": "die Gehaltserhöhungen",
+  "topic": "Arbeit"
+ },
+ {
+  "de": "die Nebenkosten",
+  "en": "additional costs (utilities)",
+  "ex": "Die Miete beträgt 800 Euro plus ___.",
+  "gap": "Nebenkosten",
+  "k": "v",
+  "pl": "(nur Plural)",
+  "topic": "Wohnen"
+ },
+ {
+  "de": "der Vermieter",
+  "en": "landlord",
+  "ex": "Der ___ lässt die Heizung nächste Woche reparieren.",
+  "gap": "Vermieter",
+  "k": "v",
+  "pl": "die Vermieter",
+  "topic": "Wohnen"
+ },
+ {
+  "de": "die Kaution",
+  "en": "(rental) deposit",
+  "ex": "Beim Einzug mussten wir drei Monatsmieten ___ zahlen.",
+  "gap": "Kaution",
+  "k": "v",
+  "pl": "die Kautionen",
+  "topic": "Wohnen"
+ },
+ {
+  "de": "umziehen",
+  "en": "to move (house)",
+  "ex": "Wir sind letzten Sommer nach Hamburg ___.",
+  "gap": "umgezogen",
+  "k": "v",
+  "note": "Perfekt: ist umgezogen",
+  "topic": "Wohnen"
+ },
+ {
+  "de": "die Überweisung",
+  "en": "referral (doctor); bank transfer",
+  "ex": "Für den Facharzt brauchen Sie eine ___ vom Hausarzt.",
+  "gap": "Überweisung",
+  "k": "v",
+  "pl": "die Überweisungen",
+  "topic": "Gesundheit"
+ },
+ {
+  "de": "die Krankmeldung",
+  "en": "sick note",
+  "ex": "Ab dem dritten Krankheitstag braucht man eine ___.",
+  "gap": "Krankmeldung",
+  "k": "v",
+  "pl": "die Krankmeldungen",
+  "topic": "Gesundheit"
+ },
+ {
+  "alt": [
+   "erholen"
+  ],
+  "de": "sich erholen",
+  "en": "to recover, to rest",
+  "ex": "Im Urlaub konnte ich mich endlich richtig ___.",
+  "gap": "erholen",
+  "k": "v",
+  "note": "sich erholen von + Dat.",
+  "topic": "Gesundheit"
+ },
+ {
+  "de": "die Nebenwirkung",
+  "en": "side effect",
+  "ex": "Dieses Medikament hat kaum ___.",
+  "gap": "Nebenwirkungen",
+  "k": "v",
+  "pl": "die Nebenwirkungen",
+  "topic": "Gesundheit"
+ },
+ {
+  "de": "der Antrag",
+  "en": "application (form)",
+  "ex": "Den ___ auf Kindergeld kann man online stellen.",
+  "gap": "Antrag",
+  "k": "v",
+  "note": "einen Antrag stellen",
+  "pl": "die Anträge",
+  "topic": "Behörden"
+ },
+ {
+  "de": "beantragen",
+  "en": "to apply for (officially)",
+  "ex": "Ich muss ein neues Visum ___.",
+  "gap": "beantragen",
+  "k": "v",
+  "topic": "Behörden"
+ },
+ {
+  "de": "die Bescheinigung",
+  "en": "certificate, written confirmation",
+  "ex": "Die Uni hat mir eine ___ über meine Teilnahme ausgestellt.",
+  "gap": "Bescheinigung",
+  "k": "v",
+  "pl": "die Bescheinigungen",
+  "topic": "Behörden"
+ },
+ {
+  "de": "zuständig",
+  "en": "responsible, in charge (authority)",
+  "ex": "Welches Amt ist für die Ummeldung ___?",
+  "gap": "zuständig",
+  "k": "v",
+  "note": "zuständig für + Akk.",
+  "topic": "Behörden"
+ },
+ {
+  "de": "die Gebühr",
+  "en": "fee",
+  "ex": "Für den neuen Pass fällt eine ___ von 70 Euro an.",
+  "gap": "Gebühr",
+  "k": "v",
+  "pl": "die Gebühren",
+  "topic": "Behörden"
+ },
+ {
+  "de": "die Auswirkung",
+  "en": "effect, impact",
+  "ex": "Die Digitalisierung hat große ___ auf den Arbeitsmarkt.",
+  "gap": "Auswirkungen",
+  "k": "v",
+  "note": "Auswirkungen auf + Akk.",
+  "pl": "die Auswirkungen",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "der Nachteil",
+  "en": "disadvantage",
+  "ex": "Ein ___ des Homeoffice ist der fehlende Kontakt zu Kollegen.",
+  "gap": "Nachteil",
+  "k": "v",
+  "pl": "die Nachteile",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "die Ansicht",
+  "en": "view, opinion",
+  "ex": "Ich bin der ___, dass wir mehr in Bildung investieren sollten.",
+  "gap": "Ansicht",
+  "k": "v",
+  "note": "der Ansicht sein, dass …",
+  "pl": "die Ansichten",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "berücksichtigen",
+  "en": "to take into account",
+  "ex": "Bei der Planung müssen wir auch die Kosten ___.",
+  "gap": "berücksichtigen",
+  "k": "v",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "nachhaltig",
+  "en": "sustainable",
+  "ex": "Viele Firmen wollen heute ___ produzieren.",
+  "gap": "nachhaltig",
+  "k": "v",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "die Herausforderung",
+  "en": "challenge",
+  "ex": "Der Umzug ins Ausland war eine große ___ für mich.",
+  "gap": "Herausforderung",
+  "k": "v",
+  "pl": "die Herausforderungen",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "die Entscheidung",
+  "en": "decision",
+  "ex": "Wir müssen bis morgen eine ___ treffen.",
+  "gap": "Entscheidung",
+  "k": "v",
+  "note": "eine Entscheidung treffen",
+  "pl": "die Entscheidungen",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "beeinflussen",
+  "en": "to influence",
+  "ex": "Soziale Medien ___ die Meinung vieler junger Menschen.",
+  "gap": "beeinflussen",
+  "k": "v",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "die Umfrage",
+  "en": "survey, poll",
+  "ex": "Laut einer ___ arbeiten viele Deutsche gern im Homeoffice.",
+  "gap": "Umfrage",
+  "k": "v",
+  "pl": "die Umfragen",
+  "topic": "Diskussion"
+ },
+ {
+  "de": "vorhanden",
+  "en": "available, present",
+  "ex": "Im Hotel ist leider kein Parkplatz ___.",
+  "gap": "vorhanden",
+  "k": "v",
+  "topic": "Alltag"
+ },
+ {
+  "de": "die Lösung",
+  "en": "solution",
+  "ex": "Wir haben endlich eine ___ für das Problem gefunden.",
+  "gap": "Lösung",
+  "k": "v",
+  "pl": "die Lösungen",
+  "topic": "Alltag"
+ },
+ {
+  "de": "erwähnen",
+  "en": "to mention",
+  "ex": "Sie hat in ihrer Nachricht nicht ___, wann sie ankommt.",
+  "gap": "erwähnt",
+  "k": "v",
+  "note": "Perfekt: hat erwähnt",
+  "topic": "Alltag"
+ },
+ {
+  "de": "die Gelegenheit",
+  "en": "opportunity, occasion",
+  "ex": "Bei dieser ___ möchte ich mich bei allen bedanken.",
+  "gap": "Gelegenheit",
+  "k": "v",
+  "pl": "die Gelegenheiten",
+  "topic": "Alltag"
+ },
+ {
+  "de": "zuverlässig",
+  "en": "reliable",
+  "ex": "Unser neuer Kollege ist sehr ___.",
+  "gap": "zuverlässig",
+  "k": "v",
+  "topic": "Alltag"
+ },
+ {
+  "de": "der Zusammenhang",
+  "en": "connection, context",
+  "ex": "In diesem ___ möchte ich auf eine Studie hinweisen.",
+  "gap": "Zusammenhang",
+  "k": "v",
+  "note": "in diesem Zusammenhang",
+  "pl": "die Zusammenhänge",
+  "topic": "Diskussion"
+ },
+ {
+  "a": "hätte",
+  "ex": "Irrealer Bedingungssatz → Konjunktiv II: haben → hätte.",
+  "k": "g",
+  "opts": [
+   "hätte",
+   "habe",
+   "hatte",
+   "würde"
+  ],
+  "q": "Wenn ich mehr Zeit ___, würde ich öfter Sport machen.",
+  "topic": "Konjunktiv II"
+ },
+ {
+  "a": "würde",
+  "ex": "Ratschlag mit Konjunktiv II: würde + Infinitiv.",
+  "k": "g",
+  "opts": [
+   "würde",
+   "werde",
+   "wurde",
+   "wäre"
+  ],
+  "q": "An deiner Stelle ___ ich sofort zum Arzt gehen.",
+  "topic": "Konjunktiv II"
+ },
+ {
+  "a": "hättest",
+  "ex": "Konjunktiv II der Vergangenheit: hätte/wäre + Partizip II.",
+  "k": "g",
+  "opts": [
+   "hättest",
+   "hast",
+   "hattest",
+   "würdest"
+  ],
+  "q": "Wenn du mich gefragt ___, hätte ich dir geholfen.",
+  "topic": "Konjunktiv II"
+ },
+ {
+  "a": "Könnten",
+  "ex": "Höfliche Bitte: Konjunktiv II von können = könnten.",
+  "k": "g",
+  "opts": [
+   "Könnten",
+   "Können",
+   "Konnten",
+   "Kannten"
+  ],
+  "q": "___ Sie mir bitte sagen, wo der Bahnhof ist?",
+  "topic": "Konjunktiv II"
+ },
+ {
+  "a": "wird",
+  "ex": "Vorgangspassiv Präsens: werden + Partizip II.",
+  "k": "g",
+  "opts": [
+   "wird",
+   "ist",
+   "hat",
+   "würde"
+  ],
+  "q": "Das Paket ___ morgen geliefert.",
+  "topic": "Passiv"
+ },
+ {
+  "a": "wurde",
+  "ex": "Passiv Präteritum: wurde + Partizip II.",
+  "k": "g",
+  "opts": [
+   "wurde",
+   "wird",
+   "hatte",
+   "hat"
+  ],
+  "q": "Das Gebäude ___ 1950 gebaut.",
+  "topic": "Passiv"
+ },
+ {
+  "a": "worden",
+  "ex": "Passiv Perfekt: sein + Partizip II + worden (nicht „geworden“).",
+  "k": "g",
+  "opts": [
+   "worden",
+   "geworden",
+   "wurde",
+   "werden"
+  ],
+  "q": "Der Fehler ist schon korrigiert ___.",
+  "topic": "Passiv"
+ },
+ {
+  "a": "werden",
+  "ex": "Passiv mit Modalverb: Modalverb + Partizip II + werden.",
+  "k": "g",
+  "opts": [
+   "werden",
+   "worden",
+   "wird",
+   "sein"
+  ],
+  "q": "Die Rechnung muss bis Freitag bezahlt ___.",
+  "topic": "Passiv"
+ },
+ {
+  "a": "dem",
+  "ex": "helfen + Dativ → Relativpronomen im Dativ: dem.",
+  "k": "g",
+  "opts": [
+   "dem",
+   "den",
+   "der",
+   "dessen"
+  ],
+  "q": "Der Kollege, ___ ich geholfen habe, hat sich bedankt.",
+  "topic": "Relativsätze"
+ },
+ {
+  "a": "deren",
+  "ex": "Genitiv-Relativpronomen: feminin/Plural = deren, maskulin/neutral = dessen.",
+  "k": "g",
+  "opts": [
+   "deren",
+   "dessen",
+   "der",
+   "die"
+  ],
+  "q": "Die Frau, ___ Auto gestohlen wurde, ging zur Polizei.",
+  "topic": "Relativsätze"
+ },
+ {
+  "a": "an dem",
+  "alt": [
+   "woran"
+  ],
+  "ex": "arbeiten an + Dativ → Präposition steht vor dem Relativpronomen: an dem.",
+  "k": "g",
+  "opts": [
+   "an dem",
+   "an das",
+   "dem",
+   "auf dem"
+  ],
+  "q": "Das ist das Projekt, ___ ich seit Monaten arbeite.",
+  "topic": "Relativsätze"
+ },
+ {
+  "a": "was",
+  "ex": "Nach alles, etwas, nichts, das Beste … steht das Relativpronomen „was“.",
+  "k": "g",
+  "opts": [
+   "was",
+   "das",
+   "dass",
+   "welches"
+  ],
+  "q": "Das ist alles, ___ ich darüber weiß.",
+  "topic": "Relativsätze"
+ },
+ {
+  "a": "auf",
+  "ex": "sich freuen auf (etwas Kommendes), sich freuen über (etwas Passiertes).",
+  "k": "g",
+  "opts": [
+   "auf",
+   "über",
+   "für",
+   "an"
+  ],
+  "q": "Ich freue mich schon ___ den Urlaub im Sommer.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "über",
+  "ex": "sich beschweren über + Akk.",
+  "k": "g",
+  "opts": [
+   "über",
+   "auf",
+   "an",
+   "von"
+  ],
+  "q": "Sie hat sich ___ den schlechten Service beschwert.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "von",
+  "ex": "abhängen von + Dat.",
+  "k": "g",
+  "opts": [
+   "von",
+   "an",
+   "auf",
+   "mit"
+  ],
+  "q": "Ob wir grillen, hängt ___ dem Wetter ab.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "auf",
+  "ex": "sich konzentrieren auf + Akk.",
+  "k": "g",
+  "opts": [
+   "auf",
+   "an",
+   "für",
+   "zu"
+  ],
+  "q": "Wir müssen uns jetzt ___ eine Lösung konzentrieren.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "über",
+  "ex": "nachdenken über + Akk.",
+  "k": "g",
+  "opts": [
+   "über",
+   "an",
+   "von",
+   "auf"
+  ],
+  "q": "Ich habe lange ___ deine Frage nachgedacht.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "für",
+  "ex": "sich interessieren für + Akk. (aber: Interesse an + Dat.).",
+  "k": "g",
+  "opts": [
+   "für",
+   "an",
+   "über",
+   "auf"
+  ],
+  "q": "Er interessiert sich sehr ___ Politik.",
+  "topic": "Verben mit Präpositionen"
+ },
+ {
+  "a": "darauf",
+  "ex": "Bei Sachen ersetzt da(r) + Präposition die Ergänzung: warten auf → darauf.",
+  "k": "g",
+  "opts": [
+   "darauf",
+   "worauf",
+   "auf ihn",
+   "dafür"
+  ],
+  "q": "Ich warte auf den Bus. – Wie lange wartest du schon ___?",
+  "topic": "da-/wo-Wörter"
+ },
+ {
+  "a": "Woran",
+  "ex": "Frage nach einer Sache: wo(r) + Präposition, denken an → woran.",
+  "k": "g",
+  "opts": [
+   "Woran",
+   "An was",
+   "Worüber",
+   "Wofür"
+  ],
+  "q": "___ denkst du gerade? – An meine Prüfung.",
+  "topic": "da-/wo-Wörter"
+ },
+ {
+  "a": "Wegen",
+  "ex": "wegen + Genitiv nennt einen Grund.",
+  "k": "g",
+  "opts": [
+   "Wegen",
+   "Trotz",
+   "Während",
+   "Statt"
+  ],
+  "q": "___ des schlechten Wetters wurde das Konzert abgesagt.",
+  "topic": "Präpositionen mit Genitiv"
+ },
+ {
+  "a": "Trotz",
+  "ex": "trotz + Genitiv: Gegengrund (konzessiv).",
+  "k": "g",
+  "opts": [
+   "Trotz",
+   "Wegen",
+   "Aufgrund",
+   "Infolge"
+  ],
+  "q": "___ der Verspätung kamen wir noch pünktlich zum Termin.",
+  "topic": "Präpositionen mit Genitiv"
+ },
+ {
+  "a": "Während",
+  "ex": "während + Genitiv: gleichzeitig.",
+  "k": "g",
+  "opts": [
+   "Während",
+   "Wegen",
+   "Trotz",
+   "Innerhalb"
+  ],
+  "q": "___ des Studiums hat sie in einem Café gearbeitet.",
+  "topic": "Präpositionen mit Genitiv"
+ },
+ {
+  "a": "Obwohl",
+  "ex": "obwohl = Nebensatz-Konnektor (Verb am Ende); trotzdem = Adverb im Hauptsatz.",
+  "k": "g",
+  "opts": [
+   "Obwohl",
+   "Trotzdem",
+   "Weil",
+   "Deshalb"
+  ],
+  "q": "___ es regnete, sind wir spazieren gegangen.",
+  "topic": "Konnektoren"
+ },
+ {
+  "a": "Trotzdem",
+  "ex": "trotzdem steht auf Position 1, danach das Verb.",
+  "k": "g",
+  "opts": [
+   "Trotzdem",
+   "Obwohl",
+   "Deshalb",
+   "Denn"
+  ],
+  "q": "Es regnete. ___ sind wir spazieren gegangen.",
+  "topic": "Konnektoren"
+ },
+ {
+  "a": "sondern",
+  "ex": "Zweiteiliger Konnektor: nicht nur … sondern auch.",
+  "k": "g",
+  "opts": [
+   "sondern",
+   "aber",
+   "sowie",
+   "und"
+  ],
+  "q": "Er spricht nicht nur Deutsch, ___ auch Spanisch.",
+  "topic": "Konnektoren"
+ },
+ {
+  "a": "Je",
+  "ex": "je + Komparativ (Nebensatz), desto/umso + Komparativ (Hauptsatz).",
+  "k": "g",
+  "opts": [
+   "Je",
+   "Desto",
+   "Umso",
+   "Wie"
+  ],
+  "q": "___ mehr ich übe, desto besser wird mein Deutsch.",
+  "topic": "Konnektoren"
+ },
+ {
+  "a": "damit",
+  "ex": "Ziel mit verschiedenen Subjekten → damit (um … zu nur bei gleichem Subjekt).",
+  "k": "g",
+  "opts": [
+   "damit",
+   "um",
+   "dass",
+   "sodass"
+  ],
+  "q": "Ich spreche langsam, ___ mich alle verstehen.",
+  "topic": "Konnektoren"
+ },
+ {
+  "a": "anzurufen",
+  "ex": "Trennbare Verben: zu steht zwischen Präfix und Verb: an-zu-rufen.",
+  "k": "g",
+  "opts": [
+   "anzurufen",
+   "zu anrufen",
+   "anrufen",
+   "angerufen"
+  ],
+  "q": "Ich habe vergessen, dich ___.",
+  "topic": "Infinitiv mit zu"
+ },
+ {
+  "a": "treffen",
+  "ex": "eine Entscheidung treffen = entscheiden.",
+  "k": "g",
+  "opts": [
+   "treffen",
+   "machen",
+   "geben",
+   "stellen"
+  ],
+  "q": "Wir müssen heute eine Entscheidung ___.",
+  "topic": "Nomen-Verb-Verbindungen"
+ },
+ {
+  "a": "stellen",
+  "ex": "eine Frage stellen = fragen.",
+  "k": "g",
+  "opts": [
+   "stellen",
+   "machen",
+   "fragen",
+   "geben"
+  ],
+  "q": "Darf ich Ihnen eine Frage ___?",
+  "topic": "Nomen-Verb-Verbindungen"
+ },
+ {
+  "a": "treten",
+  "ex": "in Kraft treten = gültig werden.",
+  "k": "g",
+  "opts": [
+   "treten",
+   "kommen",
+   "gehen",
+   "stehen"
+  ],
+  "q": "Die neuen Regeln ___ ab Januar in Kraft.",
+  "topic": "Nomen-Verb-Verbindungen"
+ },
+ {
+  "a": "günstige",
+  "ex": "unbestimmter Artikel, feminin, Akkusativ → -e.",
+  "k": "g",
+  "opts": [
+   "günstige",
+   "günstigen",
+   "günstiger",
+   "günstiges"
+  ],
+  "q": "Ich suche eine ___ Wohnung in der Nähe vom Zentrum. (günstig)",
+  "topic": "Adjektivdeklination"
+ },
+ {
+  "a": "neuen",
+  "ex": "bestimmter Artikel im Dativ → immer -en.",
+  "k": "g",
+  "opts": [
+   "neuen",
+   "neue",
+   "neuem",
+   "neues"
+  ],
+  "q": "Mit dem ___ Auto fahren wir in den Urlaub. (neu)",
+  "topic": "Adjektivdeklination"
+ },
+ {
+  "a": "Kunden",
+  "ex": "n-Deklination: maskuline Nomen auf -e bekommen außer im Nominativ -n.",
+  "k": "g",
+  "opts": [
+   "Kunden",
+   "Kunde",
+   "Kundes",
+   "Kundem"
+  ],
+  "q": "Ich habe gestern mit dem ___ telefoniert. (der Kunde)",
+  "topic": "n-Deklination"
+ },
+ {
+  "a": "hatten",
+  "ex": "nachdem + Plusquamperfekt für die frühere Handlung.",
+  "k": "g",
+  "opts": [
+   "hatten",
+   "haben",
+   "sind",
+   "waren"
+  ],
+  "q": "Nachdem wir gegessen ___, gingen wir ins Kino.",
+  "topic": "Plusquamperfekt"
+ },
+ {
+  "a": "Die Schule wird renoviert.",
+  "alt": [
+   "wird renoviert"
+  ],
+  "ex": "Akkusativ-Objekt wird Subjekt; werden + Partizip II.",
+  "k": "g",
+  "q": "Bilde das Passiv: Man renoviert die Schule. → Die Schule ___",
+  "topic": "Passiv"
+ },
+ {
+  "a": "Ich kenne den Mann, der nebenan wohnt.",
+  "ex": "Relativpronomen im Nominativ (Subjekt): der; Verb am Ende.",
+  "k": "g",
+  "q": "Verbinde mit einem Relativsatz: Ich kenne den Mann. Der Mann wohnt nebenan. ___",
+  "topic": "Relativsätze"
+ },
+ {
+  "a": "Ankunft",
+  "ex": "ankommen → die Ankunft. Nominalstil ist typisch für B2-Texte.",
+  "k": "g",
+  "q": "Nachdem er angekommen war, rief er an. → Nach seiner ___ rief er an.",
+  "topic": "Nominalisierung"
+ },
+ {
+  "a": "hätte",
+  "ex": "Irrealer Wunsch: Wenn … doch + Konjunktiv II.",
+  "k": "g",
+  "q": "Ich habe kein Auto. Wunsch: Wenn ich doch ein Auto ___!",
+  "topic": "Konjunktiv II"
+ }
+]

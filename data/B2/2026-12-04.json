@@ -1,0 +1,286 @@
+{
+ "level": "B2",
+ "date": "2026-12-04",
+ "items": [
+  {
+   "k": "v",
+   "topic": "Wirtschaft",
+   "de": "die Nachfrage",
+   "en": "demand",
+   "ex": "Die ___ nach E-Autos steigt.",
+   "gap": "Nachfrage",
+   "note": "die Nachfrage nach + Dat.",
+   "id": "B2-1204-v01"
+  },
+  {
+   "k": "v",
+   "topic": "Arbeit",
+   "de": "der Aufwand",
+   "en": "effort, expense",
+   "ex": "Der ___ hat sich gelohnt.",
+   "gap": "Aufwand",
+   "id": "B2-1204-v02"
+  },
+  {
+   "k": "v",
+   "topic": "Wirtschaft",
+   "de": "erheblich",
+   "en": "considerable",
+   "ex": "Die Preise sind ___ gestiegen.",
+   "gap": "erheblich",
+   "id": "B2-1204-v03"
+  },
+  {
+   "k": "v",
+   "topic": "Gesellschaft",
+   "de": "die Maßnahme",
+   "en": "measure",
+   "ex": "Die Regierung hat neue ___ beschlossen.",
+   "gap": "Maßnahmen",
+   "pl": "die Maßnahmen",
+   "id": "B2-1204-v04"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "sich auseinandersetzen",
+   "en": "to deal with, to engage with",
+   "ex": "Wir müssen uns mit dem Problem ___.",
+   "gap": "auseinandersetzen",
+   "note": "sich auseinandersetzen mit + Dat.",
+   "alt": [
+    "auseinandersetzen"
+   ],
+   "id": "B2-1204-v05"
+  },
+  {
+   "k": "v",
+   "topic": "Gesellschaft",
+   "de": "die Vereinbarkeit",
+   "en": "compatibility (e.g. work and family)",
+   "ex": "Die ___ von Familie und Beruf ist oft schwierig.",
+   "gap": "Vereinbarkeit",
+   "id": "B2-1204-v06"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "der Vorschlag",
+   "en": "suggestion, proposal",
+   "ex": "Ich hätte einen ___: Wir treffen uns online.",
+   "gap": "Vorschlag",
+   "pl": "die Vorschläge",
+   "note": "einen Vorschlag machen",
+   "id": "B2-1204-v07"
+  },
+  {
+   "k": "v",
+   "topic": "Alltag",
+   "de": "verzichten",
+   "en": "to do without, to give up",
+   "ex": "Ich kann nicht auf meinen Kaffee ___.",
+   "gap": "verzichten",
+   "note": "verzichten auf + Akk.",
+   "id": "B2-1204-v08"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "die Ursache",
+   "en": "cause",
+   "ex": "Die ___ des Unfalls ist noch unklar.",
+   "gap": "Ursache",
+   "pl": "die Ursachen",
+   "id": "B2-1204-v09"
+  },
+  {
+   "k": "v",
+   "topic": "Diskussion",
+   "de": "überzeugen",
+   "en": "to convince",
+   "ex": "Seine Argumente haben mich ___.",
+   "gap": "überzeugt",
+   "note": "Perfekt: hat überzeugt",
+   "id": "B2-1204-v10"
+  },
+  {
+   "k": "g",
+   "topic": "Indirekte Rede",
+   "q": "Der Minister sagte, er ___ keine Zeit.",
+   "a": "habe",
+   "ex": "Indirekte Rede → Konjunktiv I: er habe.",
+   "opts": [
+    "habe",
+    "hat",
+    "hätte",
+    "haben"
+   ],
+   "why": {
+    "hat": "Indikativ ist umgangssprachlich möglich, in Berichten/Prüfungen steht Konjunktiv I.",
+    "hätte": "Konjunktiv II nimmt man nur, wenn Konjunktiv I wie der Indikativ aussieht (z. B. sie haben).",
+    "haben": "haben passt nicht zu er."
+   },
+   "id": "B2-1204-g01"
+  },
+  {
+   "k": "g",
+   "topic": "Passiversatz",
+   "q": "Das Problem ist leicht zu ___.",
+   "a": "lösen",
+   "ex": "sein + zu + Infinitiv = Passiversatz (kann gelöst werden).",
+   "opts": [
+    "lösen",
+    "gelöst",
+    "löst",
+    "lösend"
+   ],
+   "why": {
+    "gelöst": "Nach zu steht der Infinitiv, nicht das Partizip.",
+    "löst": "Nach zu steht kein konjugiertes Verb.",
+    "lösend": "Partizip I passt hier nicht; die Konstruktion ist sein + zu + Infinitiv."
+   },
+   "id": "B2-1204-g02"
+  },
+  {
+   "k": "g",
+   "topic": "Partizipien",
+   "q": "Das ___ Kind schlief endlich ein. (weinen)",
+   "a": "weinende",
+   "ex": "Partizip I als Adjektiv (gleichzeitig, aktiv): weinend + Adjektivendung -e.",
+   "opts": [
+    "weinende",
+    "geweinte",
+    "weinenden",
+    "weinend"
+   ],
+   "why": {
+    "geweinte": "Partizip II drückt Passiv/Abgeschlossenes aus; das Kind weint selbst → Partizip I.",
+    "weinenden": "Nach das im Nominativ Neutrum endet das Adjektiv auf -e.",
+    "weinend": "Vor einem Nomen braucht das Partizip eine Adjektivendung."
+   },
+   "id": "B2-1204-g03"
+  },
+  {
+   "k": "g",
+   "topic": "Partizipien",
+   "q": "Die gestern ___ Briefe sind angekommen. (schicken)",
+   "a": "geschickten",
+   "ex": "Partizip II als Adjektiv (passiv, abgeschlossen) + Endung: die … geschickten Briefe.",
+   "opts": [
+    "geschickten",
+    "geschickte",
+    "schickenden",
+    "geschickt"
+   ],
+   "why": {
+    "geschickte": "Nach die im Plural endet das Adjektiv auf -en.",
+    "schickenden": "Die Briefe schicken nicht selbst – sie wurden geschickt → Partizip II.",
+    "geschickt": "Vor dem Nomen braucht das Partizip eine Endung."
+   },
+   "id": "B2-1204-g04"
+  },
+  {
+   "k": "g",
+   "topic": "Konnektoren",
+   "q": "Wir können ___ mit dem Zug noch mit dem Bus fahren – beides streikt.",
+   "a": "weder",
+   "ex": "weder … noch = nicht das eine und nicht das andere.",
+   "opts": [
+    "weder",
+    "entweder",
+    "sowohl",
+    "zwar"
+   ],
+   "why": {
+    "entweder": "entweder … oder (nicht noch) – eins von beiden.",
+    "sowohl": "sowohl … als auch = beides.",
+    "zwar": "zwar … aber ist eine Einschränkung."
+   },
+   "id": "B2-1204-g05"
+  },
+  {
+   "k": "g",
+   "topic": "Konnektoren",
+   "q": "Man lernt eine Sprache am besten, ___ man viel spricht.",
+   "a": "indem",
+   "ex": "indem nennt das Mittel/die Methode (wie?).",
+   "opts": [
+    "indem",
+    "sodass",
+    "damit",
+    "obwohl"
+   ],
+   "why": {
+    "sodass": "sodass nennt eine Folge.",
+    "damit": "damit nennt ein Ziel.",
+    "obwohl": "obwohl nennt einen Gegengrund."
+   },
+   "id": "B2-1204-g06"
+  },
+  {
+   "k": "g",
+   "topic": "Präpositionen mit Genitiv",
+   "q": "___ der hohen Kosten wurde das Projekt gestoppt.",
+   "a": "Aufgrund",
+   "ex": "aufgrund + Genitiv = wegen (Grund).",
+   "opts": [
+    "Aufgrund",
+    "Trotz",
+    "Statt",
+    "Während"
+   ],
+   "why": {
+    "Trotz": "trotz drückt einen Gegengrund aus – das Projekt wurde ja gestoppt.",
+    "Statt": "statt bedeutet anstelle von.",
+    "Während": "während ist zeitlich."
+   },
+   "id": "B2-1204-g07"
+  },
+  {
+   "k": "g",
+   "topic": "Modalverben (subjektiv)",
+   "q": "Er ist nicht da. Er ___ krank sein. (Ich bin ziemlich sicher.)",
+   "a": "muss",
+   "ex": "Subjektives müssen = starke Vermutung.",
+   "opts": [
+    "muss",
+    "soll",
+    "will",
+    "darf"
+   ],
+   "why": {
+    "soll": "subjektives sollen = Hörensagen (man sagt, dass …).",
+    "will": "subjektives wollen = er behauptet es selbst.",
+    "darf": "dürfen drückt Erlaubnis aus."
+   },
+   "id": "B2-1204-g08"
+  },
+  {
+   "k": "g",
+   "topic": "Nominalisierung",
+   "q": "Weil es stark regnete, blieben wir zu Hause. → Wegen des starken ___ blieben wir zu Hause.",
+   "a": "Regens",
+   "ex": "Nominalisierung: weil → wegen + Genitiv; der Regen → des Regens.",
+   "id": "B2-1204-g09"
+  },
+  {
+   "k": "g",
+   "topic": "Futur II",
+   "q": "Bis morgen ___ ich den Bericht geschrieben haben.",
+   "a": "werde",
+   "ex": "Futur II: werden + Partizip II + haben/sein (abgeschlossen in der Zukunft).",
+   "opts": [
+    "werde",
+    "würde",
+    "habe",
+    "wurde"
+   ],
+   "why": {
+    "würde": "würde ist Konjunktiv II.",
+    "habe": "habe … haben ist doppelt; Futur II bildet man mit werden.",
+    "wurde": "wurde ist Präteritum."
+   },
+   "id": "B2-1204-g10"
+  }
+ ]
+}

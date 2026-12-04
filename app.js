@@ -149,11 +149,7 @@ function deviceSpeak(text) {
 /* natural voices: Piper running in the browser */
 const VOICES = [
   ['device', 'Device voice', 'Instant. Sound depends on your phone or computer.', 0],
-  ['de_DE-thorsten-medium', 'Thorsten', 'Male · clear and natural', 63],
-  ['de_DE-kerstin-low', 'Kerstin', 'Female · calm', 63],
-  ['de_DE-ramona-low', 'Ramona', 'Female · bright', 63],
-  ['de_DE-karlsson-low', 'Karlsson', 'Male · deeper', 63],
-  ['de_DE-eva_k-x_low', 'Eva', 'Female · smallest download, simpler sound', 21],
+  ['de_DE-thorsten-medium', 'Thorsten', 'Natural male voice', 63],
 ];
 const ENGINE_MB = 29, VKEY = 'd3:voice', SAMPLE = 'Wenn ich mehr Zeit hätte, würde ich öfter Deutsch üben.';
 let V = { id: 'device', rate: 1, read: true };

@@ -13,6 +13,6 @@ Loaded at run time from public CDNs (not stored in this repository):
 - `piper_phonemize.wasm` / `.data` from cdn.jsdelivr.net — built from rhasspy/piper-phonemize (MIT) with
   **espeak-ng** (GPL-3.0, source: https://github.com/espeak-ng/espeak-ng)
 
-Voice models are downloaded by the learner's browser from Hugging Face (diffusionstudio/piper-voices,
+The Thorsten voice model is downloaded by the learner's browser from Hugging Face (diffusionstudio/piper-voices,
 originally rhasspy/piper-voices). Each voice has its own license, stated in the MODEL_CARD next to it.
 Check those before any commercial use of this site.

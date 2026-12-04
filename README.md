@@ -26,3 +26,8 @@ including the engine) and is cached in the browser. See `vendor/piper/THIRD_PART
 ```
 
 Grammar items without `opts` are typed answers. After each answer the site plays a short sound and reads the full correct German sentence aloud (device voice); add an optional `"say"` field when the sentence to read can't be built from `q` + `a`. Explanations are in English for A1–A2 and in German from B1 up.
+
+## Updating the site
+
+When you change `app.js`, `styles.css` or `vendor/piper/d3-voice.js`, raise the `?v=` number where they are
+loaded (`index.html`, and the voice import in `app.js`) so browsers fetch the new version right away.

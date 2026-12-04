@@ -164,7 +164,7 @@ function loadPiper(id, onProgress) {
   if (onProgress) progressHook = onProgress;
   if (piperId === id && piperP) return piperP;
   piperId = id; piperOK = false;
-  const p = import('./vendor/piper/d3-voice.js').then(m => m.Voice.load(id, pr => progressHook && progressHook(pr)));
+  const p = import('./vendor/piper/d3-voice.js?v=20261204-6').then(m => m.Voice.load(id, pr => progressHook && progressHook(pr)));
   piperP = p;
   p.then(() => { if (piperId === id) piperOK = true; progressHook = null; vstatus(); },
          err => { if (piperId === id) { piperId = null; piperP = null; } progressHook = null; vstatus('Couldn’t load that voice (' + (err && err.message || 'network error') + '). Using the device voice for now.'); });

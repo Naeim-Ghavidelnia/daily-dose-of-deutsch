@@ -9,6 +9,13 @@ Three 10-minute doses of German a day, from A1 to C2.
 
 It's a static site with no build step, hosted on GitHub Pages.
 
+## Voices
+
+Correct answers are read aloud either with the device's German voice or with a natural **Piper** voice
+(Thorsten, Kerstin, Ramona, Karlsson, Eva) that runs entirely in the learner's browser
+(`vendor/piper/d3-voice.js`, source in `d3-voice.src.js`). The voice downloads once (about 50–90 MB
+including the engine) and is cached in the browser. See `vendor/piper/THIRD_PARTY_NOTICES.md`.
+
 ## Exercise format
 
 ```json

@@ -135,3 +135,15 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .snd[aria-pressed=false]{color:var(--mute)}
 .say{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
 .listen{min-width:44px;width:44px;height:44px;padding:0;border-radius:50%;flex:none}
+
+/* voice settings */
+.vlist{display:grid;gap:8px;margin:16px 0 10px}
+.vopt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;cursor:pointer}
+.vopt:has(input:checked){border-color:var(--ink)}
+.vopt input{width:20px;height:20px;accent-color:var(--red)}
+.vtx b{display:block;font-family:Unbounded,sans-serif;font-size:15px}.vtx span{font-size:14px;color:var(--mute)}
+.vprev{width:44px;height:44px;padding:0;border-radius:50%}
+#vbar{width:100%;height:10px;accent-color:var(--gold)}
+.vrow{display:flex;align-items:center;gap:12px;margin:10px 0}.vrow input[type=range]{flex:1;accent-color:var(--red)}
+.vrow output{min-width:4ch;font-weight:700;font-variant-numeric:tabular-nums}
+.chk input{width:20px;height:20px;accent-color:var(--red)}

@@ -135,15 +135,105 @@ function pickVoice() {
 }
 if (synth) { pickVoice(); try { synth.addEventListener('voiceschanged', pickVoice); } catch (e) { synth.onvoiceschanged = pickVoice; } }
 const canSpeak = () => !!(synth && deVoice);
-function speak(text) {
+function deviceSpeak(text) {
   if (!synth || !text) return;
   if (!deVoice) pickVoice();
   try {
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = deVoice ? deVoice.lang : 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = 0.92;
+    u.lang = deVoice ? deVoice.lang : 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = 0.92 * V.rate;
     synth.speak(u);
   } catch (e) {}
+}
+
+/* natural voices: Piper running in the browser */
+const VOICES = [
+  ['device', 'Device voice', 'Instant. Sound depends on your phone or computer.', 0],
+  ['de_DE-thorsten-medium', 'Thorsten', 'Male · clear and natural', 63],
+  ['de_DE-kerstin-low', 'Kerstin', 'Female · calm', 63],
+  ['de_DE-ramona-low', 'Ramona', 'Female · bright', 63],
+  ['de_DE-karlsson-low', 'Karlsson', 'Male · deeper', 63],
+  ['de_DE-eva_k-x_low', 'Eva', 'Female · smallest download, simpler sound', 21],
+];
+const ENGINE_MB = 29, VKEY = 'd3:voice', SAMPLE = 'Wenn ich mehr Zeit hätte, würde ich öfter Deutsch üben.';
+let V = { id: 'device', rate: 1, read: true };
+try { Object.assign(V, JSON.parse(localStorage.getItem(VKEY) || '{}')); } catch (e) {}
+if (!VOICES.some(v => v[0] === V.id)) V.id = 'device';
+const saveV = () => { try { localStorage.setItem(VKEY, JSON.stringify(V)); } catch (e) {} };
+let piperId = null, piperP = null, piperOK = false, playing = null, speakSeq = 0;
+const wavCache = new Map();
+function audioCtx() { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+let progressHook = null;
+function loadPiper(id, onProgress) {
+  if (onProgress) progressHook = onProgress;
+  if (piperId === id && piperP) return piperP;
+  piperId = id; piperOK = false;
+  const p = import('./vendor/piper/d3-voice.js').then(m => m.Voice.load(id, pr => progressHook && progressHook(pr)));
+  piperP = p;
+  p.then(() => { if (piperId === id) piperOK = true; progressHook = null; vstatus(); },
+         err => { if (piperId === id) { piperId = null; piperP = null; } progressHook = null; vstatus('Couldn’t load that voice (' + (err && err.message || 'network error') + '). Using the device voice for now.'); });
+  return p;
+}
+async function piperBuffer(id, text) {
+  const key = id + '|' + V.rate + '|' + text;
+  if (wavCache.has(key)) return wavCache.get(key);
+  const voice = await loadPiper(id);
+  const pcm = await voice.synth(text, V.rate);
+  const c = audioCtx(), buf = c.createBuffer(1, pcm.length, voice.sampleRate);
+  buf.copyToChannel(pcm, 0);
+  wavCache.set(key, buf); if (wavCache.size > 60) wavCache.delete(wavCache.keys().next().value);
+  return buf;
+}
+function stopAudio() { speakSeq++; if (synth) synth.cancel(); if (playing) { try { playing.stop(); } catch (e) {} playing = null; } }
+function playBuffer(buf) {
+  const c = audioCtx(), src = c.createBufferSource();
+  src.buffer = buf; src.connect(c.destination); src.start(); playing = src;
+}
+async function speak(text, opts = {}) {
+  if (!text) return;
+  const id = opts.voice || V.id;
+  stopAudio(); const my = speakSeq;
+  if (id === 'device' || (!opts.wait && !(piperOK && piperId === id))) {   // natural voice not ready yet → device voice meanwhile
+    deviceSpeak(text);
+    if (id !== 'device' && !piperP) loadPiper(id);
+    return;
+  }
+  try { const buf = await piperBuffer(id, text); if (my === speakSeq) playBuffer(buf); }
+  catch (e) { if (my === speakSeq) deviceSpeak(text); }
+}
+
+/* voice settings dialog */
+function vstatus(msg) {
+  const el = $('#vstat'); if (!el) return;
+  if (msg) { el.textContent = msg; return; }
+  const v = VOICES.find(x => x[0] === V.id);
+  el.textContent = V.id === 'device' ? (synth ? 'Using your device’s German voice.' : 'Your browser has no built-in voice. Pick a natural voice.')
+    : piperOK && piperId === V.id ? v[1] + ' is ready. Downloaded voices stay on this device.' : 'Loading ' + v[1] + ' …';
+}
+function renderVoices() {
+  $('#vlist').innerHTML = VOICES.map(([id, n, d, mb]) =>
+    '<label class="vopt"><input type="radio" name="voice" value="' + id + '"' + (id === V.id ? ' checked' : '') + '>' +
+    '<span class="vtx"><b>' + n + '</b><span>' + d + (mb ? ' · first use about ' + (mb + ENGINE_MB) + ' MB' : '') + '</span></span>' +
+    '<button type="button" class="ghost vprev" data-pv="' + id + '" aria-label="Preview ' + n + '">' + SPEAKER + '</button></label>').join('');
+  $('#vrate').value = V.rate; $('#vrateo').textContent = V.rate.toFixed(2).replace(/0$/, '') + '×';
+  $('#vread').checked = V.read; $('#vfx').checked = soundOn;
+  vstatus();
+}
+function progressTo(bar) {
+  const parts = {};
+  return pr => {
+    if (!pr || !pr.total) return; parts[pr.part] = pr;
+    const got = Object.values(parts).reduce((a, p) => a + p.loaded, 0), tot = Object.values(parts).reduce((a, p) => a + p.total, 0);
+    const pct = Math.round(got / tot * 100); bar.hidden = false; bar.value = pct;
+    vstatus('Downloading voice … ' + pct + '% of ' + Math.round(tot / 1e6) + ' MB');
+    if (got >= tot) setTimeout(() => { bar.hidden = true; }, 600);
+  };
+}
+async function preview(id) {
+  audioCtx();
+  if (id === 'device') { deviceSpeak(SAMPLE); return; }
+  if (!(piperOK && piperId === id)) { vstatus('Loading ' + VOICES.find(v => v[0] === id)[1] + ' … the first time takes a moment.'); loadPiper(id, progressTo($('#vbar'))); }
+  await speak(SAMPLE, { voice: id, wait: true });
 }
 // The full correct German to read aloud for an exercise
 function spoken(it, m) {
@@ -159,7 +249,7 @@ function spoken(it, m) {
 }
 function setSound(on) {
   soundOn = on; try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch (e) {}
-  if (!on && synth) synth.cancel();
+  if (!on) stopAudio();
   const b = $('#snd'); if (b) { b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; }
 }
 const SPEAKER = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -237,11 +327,11 @@ function answer(given, ok, extra) {
   if (ok) run.right++;
   else { run.wrong++; const r = run.retries[it.id] || 0; if (r < 2) { run.retries[it.id] = r + 1; run.q.splice(Math.min(run.i + 4, run.q.length), 0, it); } }
   const correct = correctOf(it, m), say = spoken(it, m);
-  run.say = say; chime(ok); if (soundOn) speak(say);
+  run.say = say; chime(ok); if (soundOn && V.read) speak(say);
   let h = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Richtig!' : 'Not quite.') + '</b>';
   if (!ok) h += '<p>Correct: <span class="hl">' + esc(correct) + '</span></p>';
   if (extra) h += '<p>' + esc(extra) + '</p>';
-  if (synth) h += '<p class="say"><button class="ghost listen" type="button" id="lis" aria-label="Listen again">' + SPEAKER + '</button><span lang="de">' + esc(say) + '</span></p>';
+  if (synth || V.id !== 'device') h += '<p class="say"><button class="ghost listen" type="button" id="lis" aria-label="Listen again">' + SPEAKER + '</button><span lang="de">' + esc(say) + '</span></p>';
   h += explain(it, m, given, ok);
   if (!ok) {
     const q = claudePrompt(it, m, given);
@@ -259,7 +349,7 @@ function pick(j) {
 }
 function next() { run.i++; if (run.timeUp) { finish(true); return; } show(); }
 function finish(complete) {
-  if (!run) return; clearInterval(run.tick); if (synth) synth.cancel();
+  if (!run) return; clearInterval(run.tick); stopAudio();
   const l = log(), mins = Math.round((Date.now() - run.t0) / 60000), prev = l[run.k] || { right: 0, wrong: 0, mins: 0 };
   l[run.k] = { done: complete || prev.done || false, right: prev.right + run.right, wrong: prev.wrong + run.wrong, mins: prev.mins + mins }; save();
   const tot = run.right + run.wrong, pct = tot ? Math.round(run.right / tot * 100) : 0, left = SESS.filter(s => !(peekLog()[s.k] || {}).done).length;
@@ -343,8 +433,11 @@ document.addEventListener('click', e => {
   const lv = e.target.closest('[data-l]'); if (lv) { setLevel(lv.dataset.l); const d = $('#pick'); if (d.open) d.close(); return; }
   const s = e.target.closest('[data-s]'); if (s) { start(s.dataset.s); return; }
   if (e.target.closest('#homeb')) { home(); return; }
-  if (e.target.closest('#nx')) { if (synth) synth.cancel(); next(); return; }
-  if (e.target.closest('#lis')) { speak(run && run.say); return; }
+  if (e.target.closest('#nx')) { stopAudio(); next(); return; }
+  if (e.target.closest('#lis')) { audioCtx(); speak(run && run.say, { wait: true }); return; }
+  if (e.target.closest('#vset')) { renderVoices(); $('#voicedlg').showModal(); return; }
+  if (e.target.closest('#vclose')) { $('#voicedlg').close(); return; }
+  const pv = e.target.closest('[data-pv]'); if (pv) { e.preventDefault(); preview(pv.dataset.pv); return; }
   if (e.target.closest('#snd')) { setSound(!soundOn); return; }
   if (e.target.closest('#cpq')) { navigator.clipboard.writeText(run ? run.lastPrompt : '').then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Copy failed'; }); return; }
   const u = e.target.closest('[data-u]'); if (u) { const ti = $('#ti'); if (ti && !ti.disabled) { const a = ti.selectionStart, b = ti.selectionEnd; ti.value = ti.value.slice(0, a) + u.dataset.u + ti.value.slice(b); ti.focus(); ti.setSelectionRange(a + 1, a + 1); } return; }
@@ -365,7 +458,14 @@ $('.logo').addEventListener('click', e => { e.preventDefault(); if (!run) home()
 /* ---------- boot ---------- */
 $('#pick').addEventListener('cancel', e => { if (!S.level) e.preventDefault(); });
 $('#lvgrid').innerHTML = LEVELS.map(([l, n, d]) => '<button data-l="' + l + '"><b>' + l + '</b><strong>' + n + '</strong><span>' + d + '</span></button>').join('');
+document.addEventListener('change', e => {
+  if (e.target.name === 'voice') { V.id = e.target.value; saveV(); if (V.id !== 'device') { audioCtx(); loadPiper(V.id, progressTo($('#vbar'))); } vstatus(); }
+  if (e.target.id === 'vread') { V.read = e.target.checked; saveV(); }
+  if (e.target.id === 'vfx') setSound(e.target.checked);
+});
+document.addEventListener('input', e => { if (e.target.id === 'vrate') { V.rate = +e.target.value; saveV(); $('#vrateo').textContent = V.rate.toFixed(2).replace(/0$/, '') + '×'; } });
 render(); setSound(soundOn);
+if (V.id !== 'device') setTimeout(() => loadPiper(V.id), 800);   // voice is cached after the first download
 if (S.level) setLevel(S.level);
 else { try { $('#pick').showModal(); } catch (e) { setLevel('B1'); } }
 }

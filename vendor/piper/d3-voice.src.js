@@ -25,15 +25,14 @@ async function cached(url, onProgress) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('Download failed (' + res.status + ')');
   const total = +(res.headers.get('Content-Length') || 0);
-  let buf;
+  let blob;
   if (res.body && onProgress) {
     const reader = res.body.getReader(), chunks = []; let got = 0;
     for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; onProgress({ url, loaded: got, total }); }
-    const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
-    buf = out.buffer;
-  } else buf = await res.arrayBuffer();
-  if (cache) { try { await cache.put(url, new Response(buf.slice(0), { headers: { 'Content-Type': 'application/octet-stream' } })); } catch (e) {} }
-  return buf;
+    blob = new Blob(chunks);
+  } else blob = await res.blob();
+  if (cache) { try { await cache.put(url, new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } })); } catch (e) {} }
+  return await blob.arrayBuffer();
 }
 
 let phAssets = null;
@@ -65,8 +64,15 @@ async function phonemeIds(text, espeakVoice) {
   return box.out;
 }
 
+let current = null;
+export async function unload() { const v = current; current = null; if (v) { try { await v.session.release(); } catch (e) {} } }
+let queue = Promise.resolve();
 export class Voice {
-  static async load(id, onProgress) {
+  // loads run one after another, so only one voice is ever held in memory
+  static load(id, onProgress) { const p = queue.then(() => Voice._load(id, onProgress)); queue = p.catch(() => {}); return p; }
+  static async _load(id, onProgress) {
+    if (current && current.id === id) return current;
+    await unload();
     const path = VOICE_PATHS[id]; if (!path) throw new Error('Unknown voice ' + id);
     const report = part => pr => onProgress && onProgress({ part, ...pr });
     const [config, model] = await Promise.all([
@@ -76,7 +82,8 @@ export class Voice {
     ]);
     const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'] });
     warm();
-    return new Voice(id, config, session);
+    current = new Voice(id, config, session);
+    return current;
   }
   constructor(id, config, session) { this.id = id; this.config = config; this.session = session; this.sampleRate = config.audio.sample_rate; }
   // returns mono Float32Array PCM at this.sampleRate; rate > 1 speaks faster

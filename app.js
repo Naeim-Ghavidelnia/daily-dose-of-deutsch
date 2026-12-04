@@ -178,6 +178,7 @@ async function piperBuffer(id, text) {
   const key = id + '|' + V.rate + '|' + text;
   if (wavCache.has(key)) return wavCache.get(key);
   const voice = await loadPiper(id);
+  if (voice.id !== id) throw new Error('voice changed');
   const pcm = await voice.synth(text, V.rate);
   const c = audioCtx(), buf = c.createBuffer(1, pcm.length, voice.sampleRate);
   buf.copyToChannel(pcm, 0);
@@ -199,7 +200,12 @@ async function speak(text, opts = {}) {
     return;
   }
   try { const buf = await piperBuffer(id, text); if (my === speakSeq) playBuffer(buf); }
-  catch (e) { if (my === speakSeq) deviceSpeak(text); }
+  catch (e) {
+    if (my !== speakSeq) return;
+    const name = (VOICES.find(v => v[0] === id) || [])[1] || 'This voice';
+    if (opts.preview) vstatus(name + ' couldn’t play on this device (' + (e && e.message || 'unknown error') + ').');
+    else deviceSpeak(text);
+  }
 }
 
 /* voice settings dialog */
@@ -233,7 +239,7 @@ async function preview(id) {
   audioCtx();
   if (id === 'device') { deviceSpeak(SAMPLE); return; }
   if (!(piperOK && piperId === id)) { vstatus('Loading ' + VOICES.find(v => v[0] === id)[1] + ' … the first time takes a moment.'); loadPiper(id, progressTo($('#vbar'))); }
-  await speak(SAMPLE, { voice: id, wait: true });
+  await speak(SAMPLE, { voice: id, wait: true, preview: true });
 }
 // The full correct German to read aloud for an exercise
 function spoken(it, m) {
